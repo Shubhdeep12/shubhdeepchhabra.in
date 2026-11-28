@@ -1,0 +1,172 @@
+stash the changes and go to new branch from latest master pull if needed. and research and tell me about what is diorama videos/banners which peopole put it on there asthenticm iinimal websites? and acan we add any?
+
+---
+
+give some exmaples and suggest some idea if you think we should build one?
+
+---
+
+give links for exmaples or openall
+
+---
+
+ok how to build those?
+
+and whjat this guys has in banner - https://www.thariq.io/ and on every reload it changes
+
+---
+
+ok and do create scnes like these pizelated but little videorepeated etc what suits best 3d or pizelated but lets create these scnees as you planned and also create scens of garden in india, sitting on top of some buildingor paani ki tanki in tier 3 city.
+
+---
+
+<task-notification>
+<task-id>bxop6e74e</task-id>
+<tool-use-id>toolu_01E2fo6gHaMa79EHt8dNUQww</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-shubh-Documents-repos-shubhdeepchhabra-in/1fc8d99f-6b2b-4ade-9fff-d380a292f817/tasks/bxop6e74e.output</output-file>
+<status>failed</status>
+<summary>Background command "Start Next dev server in background" failed with exit code 1</summary>
+</task-notification>
+
+---
+
+<task-notification>
+<task-id>bl5nhzfkj</task-id>
+<tool-use-id>REDACTED</tool-use-id>
+<output-file>/private/tmp/claude-501/-Users-shubh-Documents-repos-shubhdeepchhabra-in/1fc8d99f-6b2b-4ade-9fff-d380a292f817/tasks/bl5nhzfkj.output</output-file>
+<status>completed</status>
+<summary>Background command "Run Next dev server on port 8090" completed (exit code 0)</summary>
+</task-notification>
+
+---
+
+whats the status?
+
+---
+
+its running
+
+---
+
+i was saying about big paani tanki which is there in image and person is on that. and also remove agnt workshop, lihgthouse and for other 3 make it more good
+
+---
+
+command to run it in differnt port
+
+---
+
+these are not realistic. somehow.
+
+---
+
+nothing iscoming
+
+---
+
+going good make it mroe good, see what this page on reloads give on top https://www.thariq.io/
+and also can we cover the entire width of page?
+
+---
+
+decrease heiht a little or adjust be smart based on computer scren where user opened, not need ed in mobile or small in mobile and latop and montor screens and try out with bottom also this kind ogf not lookming that good
+
+---
+
+decrease heiht a little or adjust be smart based on computer scren where user opened, not need ed in mobile or small in mobile and latop and montor screens and try out with bottom also this kind ogf not lookming that good
+❯ make it asthetic like border and decrease heiht a little
+
+---
+
+maybe the scenes are not that good i dopnt like the park one remove it and rename paanitanki to city view and lets add some ramen shop japan scheen, lofi and a scnee of drawing room and greenery and rnaing outside and i am reading in drawing room with coffee, blanket, books
+
+---
+
+remove reading room, night desk and for others its good start i would say add mroe details, i mean more pixels make it clear little.
+and whats that border?
+and till the time its not loaded lets have some bg color and it should load somoothly.
+
+---
+
+whatsthese called? and where i can get some free? ones like this?
+
+---
+
+can we try creating something from real image? or video? like this? like delhi view or maybe majnnu ka tilla ? something asthetic
+
+---
+
+can we try creating something from real image? or video? like this? like delhi view or maybe majnnu ka tilla ? something asthetic
+
+---
+
+/var/folders/ky/497ynypn4zbfnb6w_hld58bm0000gn/T/TemporaryItems/NSIRD_screencaptureui_Kwqi3i/Screenshot\ 2026-11-26\ at\ 11.14.48 PM.png  on the other note 2 things.
+
+1. whats this border bottom pixelated its comigfrom photo or we added it - i dont like it.
+2. can we decrease padding top above my name. - need atleast the details on page based on screen.
+
+---
+
+add proepr border like something greyinsh or blacking in light mde and whitish or light in dark mode and only border bottom.
+also fi the view like as we limited - object-postion. 
+
+also in mkt one - i like the first 48 colors one - its close to real one but pizelated as well - but hpw we will crate the dorama like video from it?
+
+---
+
+we can decrease little paddng from bottom as well right? below what on my desk which will give little more space to image
+
+---
+
+when i refresh first white page with border bottom appears i was expectng the color bg also why its late?
+
+---
+
+what do you think now of home apge its bad or fine or bad . need your brutl truth. i liked the thariq website that is why i tried it
+
+---
+
+fix what you think will make the page good and tell me in end and prepare mkt one i want to see diarama for it.
+
+---
+
+dont copy the thariq website please
+
+---
+
+dont copy the thariq website please, i dont liked that structureof recent writng etc its kind of filled with alot i wanna keep my asthetics and design minimal and color and font also simialr to other pages.
+
+---
+
+mkt was bad, remove it and clear scratchpads also 
+use these /Users/shubh/Downloads/17394015_3840_2160_30fps.mp4 /Users/shubh/Downloads/13412984_3840_2160_25fps.mp4 these are cool videos make them pizelated like it like
+
+---
+
+on refresdhing th epage why my data is disappearnigand coming back with traisitoon? 
+
+
+<pasted_content id="8c03">
+Shubhdeep Chhabra
+I build and experiment with web and AI systems, focusing on frontend, LLMs, and developer tools. Currently obsessed with DevTools.
+
+Writings
+Resume
+Email
+GitHub
+X (Twitter)
+LinkedIn
+What's on my desk
+</pasted_content id="8c03">
+
+---
+
+whats the called?/
+
+---
+
+we are on a differnt branch right? lewts stash everythign and create ne wbranchfrom master and fifix this hydration issue in main master
+
+---
+
+remove comments and all and proerply review entire app

@@ -1,0 +1,402 @@
+{
+  "cli_version": "0.10.6",
+  "checkpoint_id": "01M8G9V4WTFFY8P9T2B0H6BCN4",
+  "session_id": "1fc8d99f-6b2b-4ade-9fff-d380a292f817",
+  "strategy": "manual-commit",
+  "created_at": "2026-11-28T05:25:30.035874Z",
+  "branch": "fix/hydration-flash",
+  "checkpoints_count": 23,
+  "save_step_count": 19,
+  "files_touched": [
+    "app/blog/[slug]/page.tsx",
+    "app/writings/[slug]/page.tsx",
+    "next.config.mjs",
+    "src/components/AnimatePage.tsx",
+    "src/components/blog/BlogFooter.tsx",
+    "src/components/blog/Hero.tsx",
+    "src/components/blog/WritingList.tsx",
+    "src/components/editorial/PostListItem.tsx"
+  ],
+  "agent": "Claude Code",
+  "model": "claude-opus-5-5",
+  "turn_id": "664077465f3d",
+  "compact_transcript_start": 0,
+  "token_usage": {
+    "input_tokens": 686,
+    "cache_creation_tokens": 1984781,
+    "cache_read_tokens": 88195942,
+    "output_tokens": 446359,
+    "api_call_count": 315
+  },
+  "session_metrics": {
+    "turn_count": 23
+  },
+  "initial_attribution": {
+    "calculated_at": "2026-11-28T05:25:28.674485Z",
+    "agent_lines": 18,
+    "agent_removed": 2,
+    "human_added": 0,
+    "human_modified": 0,
+    "human_removed": 0,
+    "total_committed": 18,
+    "total_lines_changed": 20,
+    "agent_percentage": 100,
+    "metric_version": 2
+  },
+  "prompt_attributions": [
+    {
+      "checkpoint_number": 1,
+      "user_lines_added": 864,
+      "user_lines_removed": 0,
+      "agent_lines_added": 0,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        "app/globals.css": 37,
+        "src/components/diorama/draw.ts": 167,
+        "src/components/diorama/engine.ts": 153,
+        "src/components/diorama/registry.ts": 46,
+        "src/components/diorama/scenes/night-desk.ts": 390,
+        "src/components/home/DioramaBanner.tsx": 69,
+        "src/components/home/Intro.tsx": 2
+      }
+    },
+    {
+      "checkpoint_number": 2,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 2369,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 3,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 2369,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 4,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 2369,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 5,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 2369,
+      "agent_lines_removed": 0
+    },
+    {
+      "checkpoint_number": 6,
+      "user_lines_added": 185,
+      "user_lines_removed": 22,
+      "agent_lines_added": 2102,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        "src/components/diorama/registry.ts": 5,
+        "src/components/diorama/scenes/garden-morning.ts": 180
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/registry.ts": 19,
+        "src/components/diorama/scenes/garden-morning.ts": 3
+      }
+    },
+    {
+      "checkpoint_number": 7,
+      "user_lines_added": 185,
+      "user_lines_removed": 22,
+      "agent_lines_added": 2102,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        "src/components/diorama/registry.ts": 5,
+        "src/components/diorama/scenes/garden-morning.ts": 180
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/registry.ts": 19,
+        "src/components/diorama/scenes/garden-morning.ts": 3
+      }
+    },
+    {
+      "checkpoint_number": 8,
+      "user_lines_added": 1816,
+      "user_lines_removed": 1376,
+      "agent_lines_added": 2116,
+      "agent_lines_removed": 0,
+      "user_added_per_file": {
+        "app/globals.css": 5,
+        "src/components/diorama/draw.ts": 78,
+        "src/components/diorama/engine.ts": 69,
+        "src/components/diorama/registry.ts": 29,
+        "src/components/diorama/scenes/garden-morning.ts": 612,
+        "src/components/diorama/scenes/night-desk.ts": 530,
+        "src/components/diorama/scenes/paani-tanki.ts": 464,
+        "src/components/home/DioramaBanner.tsx": 29
+      },
+      "user_removed_per_file": {
+        "app/globals.css": 4,
+        "src/components/diorama/draw.ts": 1,
+        "src/components/diorama/engine.ts": 12,
+        "src/components/diorama/registry.ts": 21,
+        "src/components/diorama/scenes/garden-morning.ts": 303,
+        "src/components/diorama/scenes/night-desk.ts": 413,
+        "src/components/diorama/scenes/paani-tanki.ts": 556,
+        "src/components/home/DioramaBanner.tsx": 66
+      }
+    },
+    {
+      "checkpoint_number": 9,
+      "user_lines_added": 1857,
+      "user_lines_removed": 1372,
+      "agent_lines_added": 2127,
+      "agent_lines_removed": 5,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 78,
+        "src/components/diorama/engine.ts": 69,
+        "src/components/diorama/registry.ts": 29,
+        "src/components/diorama/scenes/garden-morning.ts": 613,
+        "src/components/diorama/scenes/night-desk.ts": 530,
+        "src/components/diorama/scenes/paani-tanki.ts": 509,
+        "src/components/home/DioramaBanner.tsx": 29
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 1,
+        "src/components/diorama/engine.ts": 12,
+        "src/components/diorama/registry.ts": 21,
+        "src/components/diorama/scenes/garden-morning.ts": 303,
+        "src/components/diorama/scenes/night-desk.ts": 413,
+        "src/components/diorama/scenes/paani-tanki.ts": 556,
+        "src/components/home/DioramaBanner.tsx": 66
+      }
+    },
+    {
+      "checkpoint_number": 10,
+      "user_lines_added": 1895,
+      "user_lines_removed": 1374,
+      "agent_lines_added": 2126,
+      "agent_lines_removed": 5,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 78,
+        "src/components/diorama/engine.ts": 93,
+        "src/components/diorama/registry.ts": 25,
+        "src/components/diorama/scenes/garden-morning.ts": 613,
+        "src/components/diorama/scenes/night-desk.ts": 530,
+        "src/components/diorama/scenes/paani-tanki.ts": 509,
+        "src/components/home/DioramaBanner.tsx": 47
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 1,
+        "src/components/diorama/engine.ts": 14,
+        "src/components/diorama/registry.ts": 22,
+        "src/components/diorama/scenes/garden-morning.ts": 303,
+        "src/components/diorama/scenes/night-desk.ts": 413,
+        "src/components/diorama/scenes/paani-tanki.ts": 556,
+        "src/components/home/DioramaBanner.tsx": 65
+      }
+    },
+    {
+      "checkpoint_number": 11,
+      "user_lines_added": 458,
+      "user_lines_removed": 154,
+      "agent_lines_added": 1658,
+      "agent_lines_removed": 5,
+      "user_added_per_file": {
+        "app/globals.css": 20,
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 104,
+        "src/components/diorama/registry.ts": 23,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 64
+      },
+      "user_removed_per_file": {
+        "app/globals.css": 4,
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 15,
+        "src/components/diorama/registry.ts": 22,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 65
+      }
+    },
+    {
+      "checkpoint_number": 12,
+      "user_lines_added": 438,
+      "user_lines_removed": 150,
+      "agent_lines_added": 1674,
+      "agent_lines_removed": 5,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 104,
+        "src/components/diorama/registry.ts": 23,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 64
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 15,
+        "src/components/diorama/registry.ts": 22,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 65
+      }
+    },
+    {
+      "checkpoint_number": 13,
+      "user_lines_added": 455,
+      "user_lines_removed": 158,
+      "agent_lines_added": 1674,
+      "agent_lines_removed": 6,
+      "user_added_per_file": {
+        "app/globals.css": 7,
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 80,
+        "src/components/diorama/registry.ts": 28,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 93
+      },
+      "user_removed_per_file": {
+        "app/globals.css": 4,
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 13,
+        "src/components/diorama/registry.ts": 24,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 69
+      }
+    },
+    {
+      "checkpoint_number": 14,
+      "user_lines_added": 778,
+      "user_lines_removed": 181,
+      "agent_lines_added": 1679,
+      "agent_lines_removed": 6,
+      "user_added_per_file": {
+        "app/globals.css": 95,
+        "app/page.tsx": 9,
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 82,
+        "src/components/diorama/registry.ts": 36,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/majnu-ka-tilla.ts": 163,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 94,
+        "src/components/home/Intro.tsx": 52
+      },
+      "user_removed_per_file": {
+        "app/globals.css": 2,
+        "app/page.tsx": 2,
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 13,
+        "src/components/diorama/registry.ts": 24,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 69,
+        "src/components/home/Intro.tsx": 23
+      }
+    },
+    {
+      "checkpoint_number": 15,
+      "user_lines_added": 624,
+      "user_lines_removed": 154,
+      "agent_lines_added": 1677,
+      "agent_lines_removed": 6,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 82,
+        "src/components/diorama/registry.ts": 36,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/majnu-ka-tilla.ts": 165,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 94
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 13,
+        "src/components/diorama/registry.ts": 24,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 69
+      }
+    },
+    {
+      "checkpoint_number": 16,
+      "user_lines_added": 472,
+      "user_lines_removed": 154,
+      "agent_lines_added": 1745,
+      "agent_lines_removed": 7,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 87,
+        "src/components/diorama/registry.ts": 44,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 94
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 13,
+        "src/components/diorama/registry.ts": 24,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 69
+      }
+    },
+    {
+      "checkpoint_number": 17,
+      "user_lines_added": 472,
+      "user_lines_removed": 154,
+      "agent_lines_added": 1757,
+      "agent_lines_removed": 9,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 87,
+        "src/components/diorama/registry.ts": 44,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 94
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 13,
+        "src/components/diorama/registry.ts": 24,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 69
+      }
+    },
+    {
+      "checkpoint_number": 18,
+      "user_lines_added": 472,
+      "user_lines_removed": 154,
+      "agent_lines_added": 1757,
+      "agent_lines_removed": 9,
+      "user_added_per_file": {
+        "src/components/diorama/draw.ts": 120,
+        "src/components/diorama/engine.ts": 87,
+        "src/components/diorama/registry.ts": 44,
+        "src/components/diorama/scenes/city-view.ts": 35,
+        "src/components/diorama/scenes/ramen-shop.ts": 92,
+        "src/components/home/DioramaBanner.tsx": 94
+      },
+      "user_removed_per_file": {
+        "src/components/diorama/draw.ts": 21,
+        "src/components/diorama/engine.ts": 13,
+        "src/components/diorama/registry.ts": 24,
+        "src/components/diorama/scenes/city-view.ts": 9,
+        "src/components/diorama/scenes/ramen-shop.ts": 18,
+        "src/components/home/DioramaBanner.tsx": 69
+      }
+    },
+    {
+      "checkpoint_number": 19,
+      "user_lines_added": 0,
+      "user_lines_removed": 0,
+      "agent_lines_added": 12,
+      "agent_lines_removed": 2
+    }
+  ]
+}
