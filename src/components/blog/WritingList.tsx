@@ -119,6 +119,7 @@ function WritingCard({ item }: { item: WritingListItem }) {
 						<div className='b-card-meta'>
 							<span className='b-card-date'>
 								{new Date(item.publishedAt).toLocaleDateString('en-US', {
+									timeZone: 'UTC',
 									month: 'short',
 									year: 'numeric',
 								})}

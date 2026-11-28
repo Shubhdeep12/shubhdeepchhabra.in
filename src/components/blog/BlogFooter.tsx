@@ -26,6 +26,7 @@ const BlogFooter = ({ relatedPosts }: BlogFooterProps) => {
 									<div className='b-card-meta'>
 										<span className='b-card-date'>
 											{new Date(post.publishedAt).toLocaleDateString('en-US', {
+												timeZone: 'UTC',
 												month: 'short',
 												year: 'numeric',
 											})}

@@ -12,6 +12,7 @@ type PostListItemProps = {
 export default function PostListItem({ blog }: PostListItemProps) {
 	const { views, isLoading } = useBlogViews(blog.slug);
 	const date = new Date(blog.frontMatter.publishedAt).toLocaleDateString('en-GB', {
+		timeZone: 'UTC',
 		day: 'numeric',
 		month: 'short',
 		year: 'numeric',

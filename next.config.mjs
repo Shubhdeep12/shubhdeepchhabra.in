@@ -81,6 +81,7 @@ const withMDX = createMDX({
 const nextConfig = {
 	images: {
 		unoptimized: true,
+		qualities: [75, 85, 95],
 	},
 	async redirects() {
 		return [

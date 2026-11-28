@@ -20,6 +20,8 @@ interface WritingProps {
 	params: Promise<{ slug: string }>;
 }
 
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
 	const posts = await getAllPosts();
 	return posts.map((post) => ({
