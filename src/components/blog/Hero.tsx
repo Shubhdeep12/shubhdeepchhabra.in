@@ -35,6 +35,7 @@ const Hero = ({ blog }: HeroProps) => {
 			<div className='postSubheader'>
 				<span>
 					{new Date(blog.frontMatter.publishedAt).toLocaleDateString('en-US', {
+						timeZone: 'UTC',
 						month: 'short',
 						day: 'numeric',
 						year: 'numeric',
