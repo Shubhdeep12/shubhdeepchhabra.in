@@ -25,6 +25,11 @@ export type IconProps = {
 	filled?: boolean;
 };
 
+export interface QuestionAnswer {
+	question: string;
+	answer: string;
+}
+
 export interface FrontMatter {
 	title: string;
 	publishedAt: string;
@@ -36,6 +41,7 @@ export interface FrontMatter {
 	color?: string;
 	keywords?: string[];
 	tldr?: string;
+	faq?: QuestionAnswer[];
 }
 
 export interface Blog {

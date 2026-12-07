@@ -3,6 +3,11 @@ title: 'Agent Hooks Are (Almost) the Same Everywhere'
 publishedAt: '2026-09-15'
 description: 'Claude Code, Codex, Cursor, Copilot CLI and Gemini CLI all let you run your own code at points in the agent loop, and they have ended up with almost the same protocol. The shared part, the event names side by side, and how to write a hook that works in more than one tool.'
 categories: ['AI', 'Engineering', 'Tooling']
+faq:
+  - question: "What triggers a coding agent hook?"
+    answer: "The agent harness runs a configured command when a matching event occurs, such as a session starting or a tool being called."
+  - question: "What changes when a hook moves between agent harnesses?"
+    answer: "Check the event name, configuration location and JSON fields. The same lifecycle event can have different names across tools."
 ---
 
 Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI. Open their hook docs one after another and it starts to feel like reading the same page with the words rearranged.

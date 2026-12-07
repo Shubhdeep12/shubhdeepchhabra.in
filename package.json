@@ -9,6 +9,7 @@
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
 		"check-types": "tsc --pretty --noEmit",
+		"test:discovery": "node scripts/check-discovery.mjs",
 		"test-all": "pnpm run lint && pnpm run check-types",
 		"migrate": "prisma migrate dev --name init",
 		"postinstall": "prisma generate",

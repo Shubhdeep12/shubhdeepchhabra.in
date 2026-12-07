@@ -1,13 +1,13 @@
 import { createMcpHandler, fromJsonSchema, type JsonSchemaType, McpServer } from '@modelcontextprotocol/server';
 import {
 	getSortedPosts,
-	PROFILE,
 	postToMarkdown,
 	setupToMarkdown,
 	toWritingSummary,
 	type WritingSummary,
 } from '@/lib/agent-content';
 import { CONTENT_TOOLS, type ContentToolName } from '@/lib/agent-tools';
+import { COLLABORATION, PROFILE, PROFILE_FAQ } from '@/lib/profile';
 import { getCategories } from '@/src/utils/blog-shared';
 import { resumeToJsonResume, resumeToMarkdown, SITE_URL } from '@/src/utils/resume';
 
@@ -42,6 +42,11 @@ const HANDLERS: Record<ContentToolName, (args: Record<string, unknown>) => Promi
 			role: PROFILE.role,
 			location: PROFILE.location,
 			about: PROFILE.tagline,
+			summary: PROFILE.summary,
+			collaboration: COLLABORATION.summary,
+			email: PROFILE.email,
+			questions: PROFILE_FAQ,
+			contributions: COLLABORATION.contributions,
 			links: PROFILE.links,
 			resume: `${SITE_URL}/resume`,
 			writings: `${SITE_URL}/writings`,
@@ -60,8 +65,9 @@ const HANDLERS: Record<ContentToolName, (args: Record<string, unknown>) => Promi
 		const posts = (await getSortedPosts()).filter((blog) => {
 			if (category && !getCategories(blog.frontMatter).some((c) => c.toLowerCase() === category)) return false;
 			if (!query) return true;
-			const { title, description } = blog.frontMatter;
-			return [title, description, blog.mdxSource].some((field) => String(field).toLowerCase().includes(query));
+			const { title, description, faq = [] } = blog.frontMatter;
+			const fields = [title, description, blog.mdxSource, ...faq.flatMap(({ question, answer }) => [question, answer])];
+			return fields.some((field) => String(field).toLowerCase().includes(query));
 		});
 		const writings: WritingSummary[] = posts.map(toWritingSummary);
 		return json({ count: writings.length, writings });
@@ -87,6 +93,7 @@ const HANDLERS: Record<ContentToolName, (args: Record<string, unknown>) => Promi
 			github: PROFILE.links.github,
 			linkedin: PROFILE.links.linkedin,
 			x: PROFILE.links.x,
+			collaboration: COLLABORATION,
 		}),
 
 	get_desk_setup: () => text(setupToMarkdown()),

@@ -1,32 +1,47 @@
 import { Metadata } from 'next';
 import AnimatePage from '@/src/components/AnimatePage';
 import Intro from '@/src/components/home/Intro';
+import JsonLd from '@/src/components/JsonLd';
+import { PROFILE } from '@/src/lib/profile';
+import { PERSON_ID, SITE_URL } from '@/src/utils/resume';
 
 // Home page metadata - extends root layout metadata
 export const metadata: Metadata = {
-	title: 'Shubhdeep Chhabra',
-	description:
-		'Product-focused Software Engineer writing about software engineering, architecture, and practical product lessons.',
 	alternates: {
-		canonical: 'https://okshubh.in',
+		canonical: SITE_URL,
 		types: {
-			'text/markdown': 'https://okshubh.in/index.md',
+			'text/markdown': `${SITE_URL}/index.md`,
+			'application/rss+xml': PROFILE.links.rss,
 		},
 	},
-	openGraph: {
-		type: 'website',
-		title: 'Shubhdeep Chhabra',
-		description:
-			'Product-focused Software Engineer writing about software engineering, architecture, and practical product lessons.',
-		url: 'https://okshubh.in',
-		locale: 'en_US',
-		siteName: 'Shubhdeep Chhabra',
-	},
+};
+
+const profileStructuredData = {
+	'@context': 'https://schema.org',
+	'@graph': [
+		{
+			'@type': 'WebSite',
+			'@id': `${SITE_URL}/#website`,
+			name: PROFILE.name,
+			url: SITE_URL,
+			publisher: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'Person',
+			'@id': PERSON_ID,
+			name: PROFILE.name,
+			url: SITE_URL,
+			email: `mailto:${PROFILE.email}`,
+			jobTitle: PROFILE.role,
+			sameAs: [PROFILE.links.github, PROFILE.links.linkedin, PROFILE.links.x],
+		},
+	],
 };
 
 const Home = () => {
 	return (
 		<AnimatePage>
+			<JsonLd data={profileStructuredData} />
 			<section className='home-page'>
 				<Intro />
 			</section>

@@ -3,6 +3,11 @@ title: 'Hook, Skill, MCP, Subagent or AGENTS.md? A Decision Guide'
 publishedAt: '2026-10-20'
 description: 'Every coding agent now gives you the same set of building blocks: instruction files, skills, MCP servers, hooks, subagents and plugins. They overlap just enough to be confusing. What each one is for, what it costs, and a simple way to pick.'
 categories: ['AI', 'Engineering', 'Tooling']
+faq:
+  - question: "When should a coding workflow use a hook or a skill?"
+    answer: "Use a hook for a command the harness must run at a specific event. Use a skill for a procedure the agent can load when relevant."
+  - question: "When is a subagent a good fit?"
+    answer: "Delegate when a task needs its own context, can run independently, or only needs to return a conclusion to the main agent."
 ---
 
 After reading how these tools work, the question I keep coming back to isn’t "how do I write a hook?" or "how do I build an MCP server?".

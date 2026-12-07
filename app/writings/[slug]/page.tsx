@@ -1,11 +1,12 @@
 import { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import Script from 'next/script';
 import type { MDXRemoteProps } from 'next-mdx-remote/rsc';
 import { MDXRemote } from 'next-mdx-remote/rsc';
 import { Fragment, Suspense } from 'react';
+import { postMarkdownUrl, postUrl } from '@/lib/agent-content';
 import { getAllPosts, getPostBySlug } from '@/lib/mdx';
+import { PROFILE, PROFILE_SOCIAL_IMAGE } from '@/lib/profile';
 import mdxOptions from '@/mdxOptions.js';
 import BlogFooter from '@/src/components/blog/BlogFooter';
 import Hero from '@/src/components/blog/Hero';
@@ -13,8 +14,9 @@ import mdxComponents from '@/src/components/blog/mdxComponents';
 import PostReadingLayout from '@/src/components/editorial/PostReadingLayout';
 import ReadingContainer from '@/src/components/editorial/ReadingContainer';
 import Footer from '@/src/components/Footer';
+import JsonLd from '@/src/components/JsonLd';
 import { getCategories, getPrimaryCategory, sortBlogsByDate } from '@/src/utils/blog-shared';
-import { PERSON_ID } from '@/src/utils/resume';
+import { PERSON_ID, SITE_URL } from '@/src/utils/resume';
 
 interface WritingProps {
 	params: Promise<{ slug: string }>;
@@ -38,17 +40,17 @@ export async function generateMetadata({ params }: WritingProps): Promise<Metada
 	}
 
 	const { title, description, cover } = blog.frontMatter;
-	const ogImage = cover ? `https://okshubh.in${cover.startsWith('/') ? '' : '/'}${cover}` : '';
+	const socialImage = cover ? { url: new URL(cover, SITE_URL).href, alt: title } : PROFILE_SOCIAL_IMAGE;
 
 	return {
 		title,
 		description,
-		creator: 'Shubhdeep Chhabra',
-		publisher: 'Shubhdeep Chhabra',
+		creator: PROFILE.name,
+		publisher: PROFILE.name,
 		alternates: {
-			canonical: `https://okshubh.in/writings/${slug}`,
+			canonical: postUrl(slug),
 			types: {
-				'text/markdown': `https://okshubh.in/writings/${slug}.md`,
+				'text/markdown': postMarkdownUrl(slug),
 			},
 		},
 		keywords: blog.frontMatter.keywords || blog.frontMatter.categories || [],
@@ -57,21 +59,14 @@ export async function generateMetadata({ params }: WritingProps): Promise<Metada
 			description,
 			title,
 			locale: 'en_US',
-			siteName: 'Shubhdeep Chhabra Portfolio',
-			url: `https://okshubh.in/writings/${slug}`,
+			siteName: PROFILE.name,
+			url: postUrl(slug),
 			publishedTime: blog.frontMatter.publishedAt,
 			modifiedTime: blog.frontMatter.updatedAt || blog.frontMatter.publishedAt,
-			authors: ['https://okshubh.in'],
+			authors: [SITE_URL],
 			section: getPrimaryCategory(blog.frontMatter) || 'Technology',
 			tags: blog.frontMatter.categories || [],
-			images: [
-				{
-					url: ogImage,
-					alt: `${title}`,
-					width: 1200,
-					height: 630,
-				},
-			],
+			images: [socialImage],
 		},
 		robots: {
 			index: true,
@@ -90,7 +85,7 @@ export async function generateMetadata({ params }: WritingProps): Promise<Metada
 			creator: '@okshubhh',
 			title,
 			description,
-			images: [ogImage],
+			images: [socialImage.url],
 		},
 	};
 }
@@ -104,8 +99,8 @@ export default async function WritingPage({ params }: WritingProps) {
 		return notFound();
 	}
 
-	const { mdxSource } = blog;
-	const postUrl = `https://okshubh.in/writings/${slug}`;
+	const { frontMatter, mdxSource } = blog;
+	const url = postUrl(slug);
 	const relatedPosts = sortBlogsByDate(allPosts)
 		.filter((post) => post.slug !== slug)
 		.slice(0, 3)
@@ -119,50 +114,47 @@ export default async function WritingPage({ params }: WritingProps) {
 			categories: getCategories(post.frontMatter),
 		}));
 
-	const githubEditUrl = `https://github.com/Shubhdeep12/ShubhdeepChhabra/tree/master/blog/${blog.slug}.mdx`;
+	const githubEditUrl = `https://github.com/Shubhdeep12/shubhdeepchhabra.in/blob/master/blog/${blog.slug}.mdx`;
 
 	// BlogPosting structured data for SEO and AI discovery
 	const blogPostingStructuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
 		headline: blog.frontMatter.title,
+		about: frontMatter.faq?.map(({ question }) => ({ '@type': 'Question', name: question })),
 		description: blog.frontMatter.description,
-		image: blog.frontMatter.cover ? `https://okshubh.in${blog.frontMatter.cover}` : undefined,
+		image: frontMatter.cover ? new URL(frontMatter.cover, SITE_URL).href : undefined,
 		datePublished: blog.frontMatter.publishedAt,
 		dateModified: blog.frontMatter.updatedAt || blog.frontMatter.publishedAt,
 		author: {
 			'@type': 'Person',
 			'@id': PERSON_ID,
-			name: 'Shubhdeep Chhabra',
-			url: 'https://okshubh.in',
+			name: PROFILE.name,
+			url: `${SITE_URL}/resume`,
 		},
 		publisher: {
 			'@type': 'Person',
 			'@id': PERSON_ID,
-			name: 'Shubhdeep Chhabra',
-			url: 'https://okshubh.in',
+			name: PROFILE.name,
+			url: SITE_URL,
 		},
 		mainEntityOfPage: {
 			'@type': 'WebPage',
-			'@id': postUrl,
+			'@id': url,
 		},
-		url: postUrl,
+		url,
 		keywords: blog.frontMatter.keywords?.join(', ') || blog.frontMatter.categories?.join(', ') || '',
 		articleSection: getPrimaryCategory(blog.frontMatter) || 'Technology',
 	};
 
 	return (
 		<section className='flex flex-col items-start gap-4 laptop:gap-8'>
-			<Script
-				id='blog-post-structured-data'
-				type='application/ld+json'
-				dangerouslySetInnerHTML={{ __html: JSON.stringify(blogPostingStructuredData) }}
-			/>
+			<JsonLd data={blogPostingStructuredData} />
 			<PostReadingLayout
 				mdxMarkdown={mdxSource}
 				githubEditUrl={githubEditUrl}
 				shareTitle={blog.frontMatter.title}
-				shareUrl={postUrl}
+				shareUrl={url}
 			>
 				<ReadingContainer>
 					<Link href='/writings' className='post-back-link'>

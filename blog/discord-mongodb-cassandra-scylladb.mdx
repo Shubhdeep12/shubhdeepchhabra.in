@@ -4,6 +4,11 @@ publishedAt: '2023-03-15'
 description: 'Simplified some blogs published by Discord on their challenges and learning while implementing and chaining the database for their product based on the data.'
 cover: '/assets/Why-Did-Discord-Go-From-MongoDB-To-Cassandra-Then-ScyllaDB-Simplified/cover.png'
 categories: ['Tooling']
+faq:
+  - question: "Why did Discord move its message storage away from MongoDB?"
+    answer: "As message volume grew, the data and index outgrew available memory and latency became unpredictable."
+  - question: "What problems led Discord to reconsider Cassandra?"
+    answer: "Traffic concentrated on hot partitions, and JVM garbage collection pauses made latency harder to control."
 ---
 
 Hey, How are you?

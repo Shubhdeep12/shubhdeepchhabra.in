@@ -1,4 +1,5 @@
 import { getAllPosts } from '@/lib/mdx';
+import { COLLABORATION, PROFILE, PROFILE_FAQ } from '@/lib/profile';
 import { getCategories, sortBlogsByDate } from '@/src/utils/blog-shared';
 import {
 	RESUME,
@@ -9,30 +10,12 @@ import {
 	SITE_URL,
 } from '@/src/utils/resume';
 import { DESK } from '@/src/utils/setup';
-import { Blog } from '@/utils/types';
+import type { Blog, QuestionAnswer } from '@/utils/types';
 
 /**
  * Markdown versions of every page, for agents. llms.txt, the `.md` routes, the MCP
  * server and the WebMCP tools all read from here so they can't drift apart.
  */
-
-export const PROFILE = {
-	name: RESUME.name,
-	role: RESUME.label,
-	location: RESUME.location.label,
-	tagline:
-		'I build and experiment with web and AI systems, focusing on frontend, LLMs, and developer tools. Currently obsessed with DevTools.',
-	summary:
-		'Product-focused Software Engineer writing about software engineering, architecture, and practical product lessons.',
-	email: RESUME.email,
-	links: {
-		website: SITE_URL,
-		github: 'https://github.com/Shubhdeep12',
-		linkedin: 'https://www.linkedin.com/in/shubhdeepchhabra/',
-		x: 'https://x.com/okshubhh',
-		rss: `${SITE_URL}/feed.xml`,
-	},
-};
 
 export const MCP_PATH = '/api/mcp';
 
@@ -98,6 +81,10 @@ export const toWritingSummary = (blog: Blog): WritingSummary => ({
 	markdownUrl: postMarkdownUrl(blog.slug),
 });
 
+function questionsToMarkdown(questions: QuestionAnswer[]) {
+	return questions.map(({ question, answer }) => `### ${question}\n\n${answer}`).join('\n\n');
+}
+
 export function postToMarkdown(blog: Blog) {
 	const { title, description, publishedAt, updatedAt, cover } = blog.frontMatter;
 	const meta = [
@@ -109,7 +96,10 @@ export function postToMarkdown(blog: Blog) {
 		`- URL: ${postUrl(blog.slug)}`,
 		...(cover ? [`- Cover: ${SITE_URL}${cover}`] : []),
 	];
-	return `# ${title}\n\n> ${description}\n\n${meta.join('\n')}\n\n---\n\n${mdxToMarkdown(blog.mdxSource)}\n`;
+	const sections = [`# ${title}`, `> ${description}`, meta.join('\n'), '---', mdxToMarkdown(blog.mdxSource)];
+	if (blog.frontMatter.faq?.length)
+		sections.push('## Frequently asked questions', questionsToMarkdown(blog.frontMatter.faq));
+	return `${sections.join('\n\n')}\n`;
 }
 
 const writingLine = (blog: Blog) =>
@@ -154,7 +144,27 @@ const linksMarkdown = () => [
 	`- GitHub: ${PROFILE.links.github}`,
 	`- LinkedIn: ${PROFILE.links.linkedin}`,
 	`- X (Twitter): ${PROFILE.links.x}`,
-	`- Email: ${PROFILE.email}`,
+	`- Email: [${PROFILE.email}](mailto:${PROFILE.email})`,
+];
+
+const collaborationMarkdown = () => [
+	'## Work with Shubhdeep',
+	'',
+	questionsToMarkdown(PROFILE_FAQ),
+	'',
+	...COLLABORATION.contributions.map(({ title, url }) => `- [${title}](${url})`),
+	'',
+	`[Email Shubhdeep](mailto:${PROFILE.email}) · [Open-source work](${COLLABORATION.workUrl}) · [GitHub Sponsors](${COLLABORATION.sponsorUrl})`,
+	'',
+	'### Example emails',
+	'',
+	...COLLABORATION.examples.flatMap(({ topic, subject, body }) => [
+		`**${topic}**`,
+		'',
+		`- Subject — ${subject}`,
+		`- Body — ${body}`,
+		'',
+	]),
 ];
 
 export function homeToMarkdown(posts: Blog[]) {
@@ -165,8 +175,11 @@ export function homeToMarkdown(posts: Blog[]) {
 		'',
 		`${PROFILE.role} · ${PROFILE.location}`,
 		'',
+		PROFILE.summary,
+		'',
 		...linksMarkdown(),
 		'',
+		...collaborationMarkdown(),
 		'## Pages',
 		'',
 		`- [Writings](${SITE_URL}/writings.md)`,
@@ -190,6 +203,15 @@ export function llmsTxt(posts: Blog[]) {
 		PROFILE.tagline,
 		'',
 		'Every page has a markdown version: add `.md` to the URL, or request the page with `Accept: text/markdown`.',
+		'',
+		'## Collaborate or sponsor',
+		'',
+		COLLABORATION.summary,
+		'',
+		`- [Email Shubhdeep](mailto:${PROFILE.email})`,
+		`- [Example messages](${SITE_URL}/index.md)`,
+		`- [Past open-source contributions](${COLLABORATION.workUrl})`,
+		`- [GitHub Sponsors](${COLLABORATION.sponsorUrl})`,
 		'',
 		'## About',
 		'',
@@ -224,7 +246,17 @@ export function llmsTxt(posts: Blog[]) {
 export function llmsFullTxt(posts: Blog[]) {
 	const divider = '\n\n---\n\n';
 	return [
-		`# ${PROFILE.name}\n\n> ${PROFILE.tagline}\n\n${linksMarkdown().join('\n')}\n`,
+		[
+			`# ${PROFILE.name}`,
+			'',
+			`> ${PROFILE.tagline}`,
+			'',
+			PROFILE.summary,
+			'',
+			...linksMarkdown(),
+			'',
+			...collaborationMarkdown(),
+		].join('\n'),
 		resumeToMarkdown(),
 		...posts.map(postToMarkdown),
 	].join(divider);

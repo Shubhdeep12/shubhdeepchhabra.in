@@ -85,6 +85,12 @@ const nextConfig = {
 	},
 	async redirects() {
 		return [
+			{
+				source: '/:path*',
+				has: [{ type: 'host', value: 'www\\.okshubh\\.in' }],
+				destination: 'https://okshubh.in/:path*',
+				permanent: true,
+			},
 			// Removed pages
 			{ source: '/about', destination: '/', permanent: true },
 			{ source: '/projects', destination: '/', permanent: true },

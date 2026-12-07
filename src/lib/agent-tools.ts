@@ -38,7 +38,7 @@ export const CONTENT_TOOLS = [
 		name: 'get_profile',
 		title: 'Get profile',
 		description:
-			"Short profile of Shubhdeep Chhabra: role, location, focus areas and links to the website, GitHub, LinkedIn and X. Start here for 'who is this?'.",
+			'Short profile of Shubhdeep Chhabra, including engineering experience, focus areas, collaboration interests and public profiles.',
 		inputSchema: noInput,
 		annotations: readOnly,
 	},
@@ -90,7 +90,8 @@ export const CONTENT_TOOLS = [
 	{
 		name: 'get_contact_info',
 		title: 'Get contact info',
-		description: 'How to reach Shubhdeep Chhabra: email and social profiles.',
+		description:
+			'Contact Shubhdeep Chhabra about full-time roles, freelance work, sponsorship, open source and AI projects. Includes sample emails.',
 		inputSchema: noInput,
 		annotations: readOnly,
 	},
