@@ -1,28 +1,15 @@
-import { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/page-metadata';
 import AnimatePage from '@/src/components/AnimatePage';
 import DeskCard from '@/src/components/desk/DeskCard';
 import Footer from '@/src/components/Footer';
 import { DESK } from '@/src/utils/setup';
 
-export const metadata: Metadata = {
-	title: 'Desk - Shubhdeep Chhabra',
-	description: 'The desk setup Shubhdeep Chhabra uses every day.',
-	alternates: {
-		canonical: 'https://okshubh.in/setup',
-		types: {
-			'text/markdown': 'https://okshubh.in/setup.md',
-		},
-	},
-	openGraph: {
-		type: 'website',
-		title: 'Desk - Shubhdeep Chhabra',
-		description: 'The desk setup I use every day.',
-		url: 'https://okshubh.in/setup',
-		locale: 'en_US',
-		siteName: 'Shubhdeep Chhabra',
-	},
-};
+export const metadata = pageMetadata(
+	'/setup',
+	'Developer Desk Setup | Shubhdeep Chhabra',
+	'Shubhdeep Chhabra’s desk setup includes a MacBook Air M4, BenQ GW2790Q monitor, AULA F75 keyboard and Magic Mouse.'
+);
 
 export default function SetupPage() {
 	return (

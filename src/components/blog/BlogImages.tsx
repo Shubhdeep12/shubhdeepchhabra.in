@@ -41,10 +41,10 @@ const BlogImages = ({ src, alt, width, height, className }: BlogImagesProps) => 
 				<Image
 					alt={alt}
 					src={src}
+					unoptimized={!src.startsWith('/')}
 					width={width || 800}
 					height={height || 400}
 					className={clsx('rounded-md', className)}
-					priority
 				/>
 			</button>
 
@@ -69,6 +69,7 @@ const BlogImages = ({ src, alt, width, height, className }: BlogImagesProps) => 
 					<Image
 						alt={alt}
 						src={src}
+						unoptimized
 						width={100}
 						height={100}
 						className='w-auto h-auto laptop:max-w-4xl max-w-full m-0 shadow-xl rounded-md'

@@ -233,7 +233,7 @@ export function llmsTxt(posts: Blog[]) {
 		'',
 		'## Optional',
 		'',
-		`- [Full text](${SITE_URL}/llms-full.txt): Profile, resume and every post in one file`,
+		`- [Full text](${SITE_URL}/llms-full.txt): Profile, resume, desk setup and every post in one file`,
 		`- [Desk](${SITE_URL}/setup.md): The desk setup I use every day`,
 		`- [RSS feed](${PROFILE.links.rss})`,
 		`- [GitHub](${PROFILE.links.github})`,
@@ -258,6 +258,7 @@ export function llmsFullTxt(posts: Blog[]) {
 			...collaborationMarkdown(),
 		].join('\n'),
 		resumeToMarkdown(),
+		setupToMarkdown(),
 		...posts.map(postToMarkdown),
 	].join(divider);
 }

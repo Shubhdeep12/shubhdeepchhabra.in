@@ -31,6 +31,8 @@ export interface QuestionAnswer {
 }
 
 export interface FrontMatter {
+	searchTitle?: string;
+	searchDescription?: string;
 	title: string;
 	publishedAt: string;
 	updatedAt?: string;

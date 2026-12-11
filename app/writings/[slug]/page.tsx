@@ -3,7 +3,6 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { MDXRemoteProps } from 'next-mdx-remote/rsc';
 import { MDXRemote } from 'next-mdx-remote/rsc';
-import { Fragment, Suspense } from 'react';
 import { postMarkdownUrl, postUrl } from '@/lib/agent-content';
 import { getAllPosts, getPostBySlug } from '@/lib/mdx';
 import { PROFILE, PROFILE_SOCIAL_IMAGE } from '@/lib/profile';
@@ -39,7 +38,10 @@ export async function generateMetadata({ params }: WritingProps): Promise<Metada
 		return;
 	}
 
-	const { title, description, cover } = blog.frontMatter;
+	const { frontMatter } = blog;
+	const title = frontMatter.searchTitle ?? frontMatter.title;
+	const description = frontMatter.searchDescription ?? frontMatter.description;
+	const { cover } = frontMatter;
 	const socialImage = cover ? { url: new URL(cover, SITE_URL).href, alt: title } : PROFILE_SOCIAL_IMAGE;
 
 	return {
@@ -116,10 +118,11 @@ export default async function WritingPage({ params }: WritingProps) {
 
 	const githubEditUrl = `https://github.com/Shubhdeep12/shubhdeepchhabra.in/blob/master/blog/${blog.slug}.mdx`;
 
-	// BlogPosting structured data for SEO and AI discovery
 	const blogPostingStructuredData = {
 		'@context': 'https://schema.org',
 		'@type': 'BlogPosting',
+		'@id': url + '#article',
+		inLanguage: 'en',
 		headline: blog.frontMatter.title,
 		about: frontMatter.faq?.map(({ question }) => ({ '@type': 'Question', name: question })),
 		description: blog.frontMatter.description,
@@ -130,7 +133,7 @@ export default async function WritingPage({ params }: WritingProps) {
 			'@type': 'Person',
 			'@id': PERSON_ID,
 			name: PROFILE.name,
-			url: `${SITE_URL}/resume`,
+			url: SITE_URL,
 		},
 		publisher: {
 			'@type': 'Person',
@@ -164,13 +167,11 @@ export default async function WritingPage({ params }: WritingProps) {
 				</ReadingContainer>
 
 				<article id='post-content' className='postContent w-full mb-2' aria-label={blog.frontMatter.title}>
-					<Suspense fallback={<Fragment>Loading...</Fragment>}>
-						<MDXRemote
-							source={mdxSource}
-							options={{ mdxOptions: mdxOptions as NonNullable<MDXRemoteProps['options']>['mdxOptions'] }}
-							components={mdxComponents}
-						/>
-					</Suspense>
+					<MDXRemote
+						source={mdxSource}
+						options={{ mdxOptions: mdxOptions as NonNullable<MDXRemoteProps['options']>['mdxOptions'] }}
+						components={mdxComponents}
+					/>
 				</article>
 
 				<ReadingContainer>

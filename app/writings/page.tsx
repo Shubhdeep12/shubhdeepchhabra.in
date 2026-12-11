@@ -1,41 +1,18 @@
-import { Metadata } from 'next';
 import Link from 'next/link';
+import { pageMetadata } from '@/lib/page-metadata';
 import AnimatePage from '@/src/components/AnimatePage';
 import WritingList, { WritingListItem } from '@/src/components/blog/WritingList';
 import Footer from '@/src/components/Footer';
+import { PROFILE } from '@/src/lib/profile';
 import { getBlogGroups } from '../../src/utils/blog';
 import { getCategories, getPrimaryCategory } from '../../src/utils/blog-shared';
 
-export const metadata: Metadata = {
-	title: 'Writings - Shubhdeep Chhabra',
-	description:
-		'Articles on software engineering, architecture, and practical product lessons. Musings on engineering, product, and whatever else is on my mind.',
-	alternates: {
-		canonical: 'https://okshubh.in/writings',
-		types: {
-			'text/markdown': 'https://okshubh.in/writings.md',
-		},
-	},
-	keywords: [
-		'blog',
-		'writings',
-		'software engineering',
-		'engineering',
-		'technology',
-		'react',
-		'next.js',
-		'javascript',
-		'typescript',
-	],
-	openGraph: {
-		type: 'website',
-		title: 'Writings - Shubhdeep Chhabra',
-		description: 'Articles on software engineering, architecture, and practical product lessons.',
-		url: 'https://okshubh.in/writings',
-		locale: 'en_US',
-		siteName: 'Shubhdeep Chhabra',
-	},
-};
+export const metadata = pageMetadata(
+	'/writings',
+	'Software Engineering Articles | Shubhdeep Chhabra',
+	'Notes from building React and Next.js applications, debugging with Sentry, and working with coding agents, hooks and MCP servers.',
+	{ 'application/rss+xml': PROFILE.links.rss }
+);
 
 export default async function Writings() {
 	const allBlogs = await getBlogGroups();

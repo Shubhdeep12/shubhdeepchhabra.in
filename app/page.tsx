@@ -5,7 +5,6 @@ import JsonLd from '@/src/components/JsonLd';
 import { PROFILE } from '@/src/lib/profile';
 import { PERSON_ID, SITE_URL } from '@/src/utils/resume';
 
-// Home page metadata - extends root layout metadata
 export const metadata: Metadata = {
 	alternates: {
 		canonical: SITE_URL,
@@ -25,6 +24,14 @@ const profileStructuredData = {
 			name: PROFILE.name,
 			url: SITE_URL,
 			publisher: { '@id': PERSON_ID },
+		},
+		{
+			'@type': 'ProfilePage',
+			'@id': SITE_URL + '/#profile',
+			url: SITE_URL,
+			name: PROFILE.title,
+			isPartOf: { '@id': SITE_URL + '/#website' },
+			mainEntity: { '@id': PERSON_ID },
 		},
 		{
 			'@type': 'Person',

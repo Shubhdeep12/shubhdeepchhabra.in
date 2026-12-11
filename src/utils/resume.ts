@@ -456,7 +456,7 @@ export function resumeToJsonLd() {
 			email: `mailto:${r.email}`,
 			jobTitle: r.label,
 			description: r.summary,
-			nationality: { '@type': 'Country', name: r.location.country },
+			homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: r.location.countryCode } },
 			sameAs: [...r.links.filter((link) => link.network).map((link) => link.href), 'https://x.com/okshubhh'],
 			...(current ? { worksFor: org(current.company, current.companyUrl) } : {}),
 			alumniOf: [

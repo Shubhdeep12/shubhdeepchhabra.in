@@ -33,7 +33,6 @@ const ACCEPTS_MARKDOWN = { type: 'header', key: 'accept', value: '(.*)text/markd
 
 // HTML pages and their markdown twins. `route` is the handler behind the public .md URL, when they differ.
 const MARKDOWN_PAGES = [
-	// llms.txt is also linked from / so agents reading only headers can find it.
 	{ page: '/', markdown: '/index.md', extra: ', </llms.txt>; rel="describedby"; type="text/plain"' },
 	{ page: '/writings', markdown: '/writings.md' },
 	// Slugs never contain dots, so this doesn't also match /writings/<slug>.md.
@@ -80,7 +79,6 @@ const withMDX = createMDX({
 
 const nextConfig = {
 	images: {
-		unoptimized: true,
 		qualities: [75, 85, 95],
 	},
 	async redirects() {
@@ -91,10 +89,8 @@ const nextConfig = {
 				destination: 'https://okshubh.in/:path*',
 				permanent: true,
 			},
-			// Removed pages
 			{ source: '/about', destination: '/', permanent: true },
 			{ source: '/projects', destination: '/', permanent: true },
-			// Legacy capitalised blog slugs → /writings directly (avoids redirect chains)
 			{
 				source: '/blog/Razorpay-Integration-with-Reactjs-and-Node',
 				destination: '/writings/razorpay-integration-in-reactjs',
@@ -120,7 +116,6 @@ const nextConfig = {
 				destination: '/writings/discord-mongodb-cassandra-scylladb',
 				permanent: true,
 			},
-			// /blog and /blog/* → /writings and /writings/*
 			{ source: '/blog', destination: '/writings', permanent: true },
 			{ source: '/blog/:slug*', destination: '/writings/:slug*', permanent: true },
 		];
@@ -130,26 +125,25 @@ const nextConfig = {
 			beforeFiles: [
 				// Markdown twin of every article. Next can't name a folder `[slug].md`, so it lives under /md.
 				{ source: '/writings/:slug([^/.]+).md', destination: '/md/writings/:slug' },
-				// Agents asking for markdown get it at the same URL.
 				...MARKDOWN_PAGES.map(({ page, markdown, route }) => ({
 					source: page,
 					has: [ACCEPTS_MARKDOWN],
 					destination: route ?? markdown,
 				})),
 			],
-			// Only reached when no page or file matched: agents asking for markdown get a markdown 404.
 			fallback: [{ source: '/:path*', has: [ACCEPTS_MARKDOWN], destination: '/md/not-found' }],
 		};
 	},
 	headers() {
 		return [
-			{ source: '/(.*)', headers: securityHeaders },
-			// Point agents at the markdown twin, and keep caches from mixing up HTML and markdown.
-			// Next's page handler replaces this Vary with its own, so HTML pages don't actually send it (seen in
-			// production too). Vercel picks HTML or markdown before its cache, so only a separate CDN could mix them up.
-			// The markdown responses set Vary themselves (textResponse in src/lib/agent-content.ts).
+			{
+				source: '/(.*)',
+				headers: [...securityHeaders, { key: 'Content-Signal', value: 'search=yes, ai-input=yes, ai-train=yes' }],
+			},
+			// The Markdown handler supplies its own canonical Link header.
 			...MARKDOWN_PAGES.map(({ page, markdown, extra = '' }) => ({
 				source: page,
+				missing: [ACCEPTS_MARKDOWN],
 				headers: [
 					{ key: 'Vary', value: 'Accept' },
 					{ key: 'Link', value: `<${markdown}>; rel="alternate"; type="text/markdown"${extra}` },

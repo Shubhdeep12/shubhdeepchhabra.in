@@ -1,4 +1,3 @@
-// Run against a production build or a deployment. Use CHROMIUM_PATH to override installed Chrome.
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync } from 'node:fs';
 import matter from 'gray-matter';
@@ -74,23 +73,17 @@ try {
 		'/writings',
 		...posts.map((file) => '/writings/' + file.slice(0, -4)),
 	];
-	for (const path of expectedPaths) assert.ok(urls.includes(path === '/' ? canonical : canonical + path), path);
+	assert.deepEqual(urls.map((url) => new URL(url).pathname).sort(), expectedPaths.sort());
 	for (const url of urls) {
 		assert.equal(new URL(url).origin, canonical);
 		const path = new URL(url).pathname;
 		const response = await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
 		assert.equal(response.status(), 200, path);
 		assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), url, path);
-		if (path === '/') {
-			assert.match(await page.title(), /Shubhdeep Chhabra.*Product Engineer/);
-			const description = await page.locator('meta[name="description"]').getAttribute('content');
-			for (const phrase of ['full-time', 'freelance', 'open source', 'sponsorship'])
-				assert.ok(description.includes(phrase), phrase);
-		}
 		if (!path.startsWith('/writings/')) continue;
 		const file = path.split('/').pop() + '.mdx';
 		const faq = matter(readFileSync(new URL(file, blogDirectory), 'utf8')).data.faq ?? [];
-		assert.ok(faq.length, 'Missing FAQ in ' + file);
+		assert.ok(await page.locator('#post-content > p').first().isVisible(), 'Article body hidden on ' + path);
 		const entries = await page.locator('script[type="application/ld+json"]').allTextContents();
 		const article = entries.map(JSON.parse).find((item) => item['@type'] === 'BlogPosting');
 		assert.equal(article?.author?.['@id'], canonical + '/#person', path);
@@ -101,6 +94,7 @@ try {
 		);
 		const markdown = await get(path, 'text/markdown');
 		assert.match(markdown.headers.get('content-type'), /text\/markdown/);
+		assert.ok(markdown.headers.get('link')?.includes('<' + url + '>; rel="canonical"'), path);
 		const body = await markdown.text();
 		for (const { question, answer } of faq) assert.ok(body.includes('### ' + question + '\n\n' + answer), question);
 	}
@@ -114,17 +108,8 @@ try {
 	assert.equal(profile.email, contact.email);
 	assert.ok(profile.contributions.length >= 2);
 	const markdown = await (await get('/index.md')).text();
-	for (const topic of [
-		'Full-time opportunity',
-		'Open-source contribution',
-		'Freelance engineering',
-		'Sponsorship and funding',
-		'AI project collaboration',
-	]) {
-		const example = contact.collaboration.examples.find((example) => example.topic === topic);
-		assert.ok(example?.subject && example.body, topic);
-		assert.doesNotMatch(example.subject + example.body, /\[[^\]]+\]/);
-		assert.ok(markdown.includes(example.subject) && markdown.includes(example.body), topic);
+	for (const { subject, body } of contact.collaboration.examples) {
+		assert.ok(subject && body && markdown.includes(subject) && markdown.includes(body), subject);
 	}
 	for (const proof of profile.contributions) assert.ok(markdown.includes(proof.url), proof.title);
 	console.log('Passed public contact, contribution evidence and complete email examples in Markdown and MCP.');

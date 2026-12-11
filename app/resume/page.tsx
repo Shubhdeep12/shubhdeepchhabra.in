@@ -1,4 +1,3 @@
-import { Metadata } from 'next';
 import { Fragment } from 'react';
 import type { IconType } from 'react-icons';
 import { FaAws, FaJava, FaXTwitter } from 'react-icons/fa6';
@@ -17,6 +16,7 @@ import {
 	SiTailwindcss,
 	SiTypescript,
 } from 'react-icons/si';
+import { pageMetadata } from '@/lib/page-metadata';
 import AnimatePage from '@/src/components/AnimatePage';
 import Footer from '@/src/components/Footer';
 import { fitScript, RESUME_SHEET_WIDTH } from '@/src/components/resume/fit';
@@ -28,7 +28,6 @@ import {
 	type Inline,
 	RESUME,
 	RESUME_JSON_PATH,
-	RESUME_MD_PATH,
 	RESUME_PDF_PATH,
 	resumeToJsonLd,
 	resumeToMarkdown,
@@ -38,29 +37,21 @@ import {
 // Durations of the current role count up to today; rebuild daily so they stay right.
 export const revalidate = 86400;
 
-const description = `Resume of ${RESUME.name}, ${RESUME.label}. ${RESUME.summary}`;
+const resumeMetadata = pageMetadata(
+	'/resume',
+	'Product Engineering Resume | Shubhdeep Chhabra',
+	'Shubhdeep Chhabra’s engineering experience with React, TypeScript and enterprise SaaS, including work at ATC and Auzmor and contributions to Resend and Sentry.',
+	{ 'application/json': SITE_URL + RESUME_JSON_PATH, 'application/pdf': SITE_URL + RESUME_PDF_PATH }
+);
 
-export const metadata: Metadata = {
-	title: 'Resume - Shubhdeep Chhabra',
-	description,
-	alternates: {
-		canonical: `${SITE_URL}/resume`,
-		types: {
-			'text/markdown': `${SITE_URL}${RESUME_MD_PATH}`,
-			'application/json': `${SITE_URL}${RESUME_JSON_PATH}`,
-			'application/pdf': `${SITE_URL}${RESUME_PDF_PATH}`,
-		},
-	},
+export const metadata = {
+	...resumeMetadata,
 	openGraph: {
-		type: 'profile',
+		...resumeMetadata.openGraph,
+		type: 'profile' as const,
 		firstName: 'Shubhdeep',
 		lastName: 'Chhabra',
 		username: 'Shubhdeep12',
-		title: 'Resume - Shubhdeep Chhabra',
-		description,
-		url: `${SITE_URL}/resume`,
-		locale: 'en_US',
-		siteName: 'Shubhdeep Chhabra',
 	},
 };
 
