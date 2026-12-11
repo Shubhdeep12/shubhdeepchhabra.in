@@ -1,3 +1,5 @@
+import { SOCIAL_LINKS } from '@/lib/social';
+
 /**
  * Single source of truth for the resume. The /resume page, /resume.md, /resume.json
  * and the JSON-LD on the page are all generated from this, so edit here only.
@@ -86,10 +88,10 @@ export const RESUME: Resume = {
 	location: { label: 'India · Remote', country: 'India', countryCode: 'IN' },
 	links: [
 		{ label: 'okshubh.in', href: SITE_URL },
-		{ label: 'github/Shubhdeep12', href: 'https://github.com/Shubhdeep12', network: 'GitHub' },
+		{ label: 'github/Shubhdeep12', href: SOCIAL_LINKS.github, network: 'GitHub' },
 		{
 			label: 'linkedin/shubhdeepchhabra',
-			href: 'https://www.linkedin.com/in/shubhdeepchhabra/',
+			href: SOCIAL_LINKS.linkedin,
 			network: 'LinkedIn',
 		},
 	],
@@ -457,7 +459,7 @@ export function resumeToJsonLd() {
 			jobTitle: r.label,
 			description: r.summary,
 			homeLocation: { '@type': 'Place', address: { '@type': 'PostalAddress', addressCountry: r.location.countryCode } },
-			sameAs: [...r.links.filter((link) => link.network).map((link) => link.href), 'https://x.com/okshubhh'],
+			sameAs: Object.values(SOCIAL_LINKS),
 			...(current ? { worksFor: org(current.company, current.companyUrl) } : {}),
 			alumniOf: [
 				...r.education.map((edu) => ({ '@type': 'CollegeOrUniversity', name: edu.institution, url: edu.url })),

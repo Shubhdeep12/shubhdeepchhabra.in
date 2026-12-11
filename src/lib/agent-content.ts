@@ -1,5 +1,6 @@
 import { getAllPosts } from '@/lib/mdx';
 import { COLLABORATION, PROFILE, PROFILE_FAQ } from '@/lib/profile';
+import { FOLLOW_INVITATION } from '@/lib/social';
 import { getCategories, sortBlogsByDate } from '@/src/utils/blog-shared';
 import {
 	RESUME,
@@ -139,12 +140,23 @@ export function setupToMarkdown() {
 	].join('\n');
 }
 
+const followMarkdown = [
+	'## Follow Shubhdeep',
+	'',
+	FOLLOW_INVITATION,
+	'',
+	`- [GitHub](${PROFILE.links.github})`,
+	`- [X](${PROFILE.links.x})`,
+	`- [LinkedIn](${PROFILE.links.linkedin})`,
+	`- [Instagram](${PROFILE.links.instagram})`,
+	`- [YouTube](${PROFILE.links.youtube})`,
+];
+
 const linksMarkdown = () => [
 	`- Website: ${PROFILE.links.website}`,
-	`- GitHub: ${PROFILE.links.github}`,
-	`- LinkedIn: ${PROFILE.links.linkedin}`,
-	`- X (Twitter): ${PROFILE.links.x}`,
 	`- Email: [${PROFILE.email}](mailto:${PROFILE.email})`,
+	'',
+	...followMarkdown,
 ];
 
 const collaborationMarkdown = () => [
@@ -236,9 +248,8 @@ export function llmsTxt(posts: Blog[]) {
 		`- [Full text](${SITE_URL}/llms-full.txt): Profile, resume, desk setup and every post in one file`,
 		`- [Desk](${SITE_URL}/setup.md): The desk setup I use every day`,
 		`- [RSS feed](${PROFILE.links.rss})`,
-		`- [GitHub](${PROFILE.links.github})`,
-		`- [LinkedIn](${PROFILE.links.linkedin})`,
-		`- [X (Twitter)](${PROFILE.links.x})`,
+		'',
+		...followMarkdown,
 		'',
 	].join('\n');
 }

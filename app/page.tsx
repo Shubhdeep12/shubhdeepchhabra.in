@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { SOCIAL_LINKS } from '@/lib/social';
 import AnimatePage from '@/src/components/AnimatePage';
 import Intro from '@/src/components/home/Intro';
 import JsonLd from '@/src/components/JsonLd';
@@ -40,7 +41,7 @@ const profileStructuredData = {
 			url: SITE_URL,
 			email: `mailto:${PROFILE.email}`,
 			jobTitle: PROFILE.role,
-			sameAs: [PROFILE.links.github, PROFILE.links.linkedin, PROFILE.links.x],
+			sameAs: Object.values(SOCIAL_LINKS),
 		},
 	],
 };

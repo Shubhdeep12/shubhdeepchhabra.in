@@ -8,6 +8,7 @@ import {
 } from '@/lib/agent-content';
 import { CONTENT_TOOLS, type ContentToolName } from '@/lib/agent-tools';
 import { COLLABORATION, PROFILE, PROFILE_FAQ } from '@/lib/profile';
+import { FOLLOW_INVITATION, SOCIAL_LINKS } from '@/lib/social';
 import { getCategories } from '@/src/utils/blog-shared';
 import { resumeToJsonResume, resumeToMarkdown, SITE_URL } from '@/src/utils/resume';
 
@@ -48,6 +49,7 @@ const HANDLERS: Record<ContentToolName, (args: Record<string, unknown>) => Promi
 			questions: PROFILE_FAQ,
 			contributions: COLLABORATION.contributions,
 			links: PROFILE.links,
+			followInvitation: FOLLOW_INVITATION,
 			resume: `${SITE_URL}/resume`,
 			writings: `${SITE_URL}/writings`,
 		}),
@@ -90,9 +92,7 @@ const HANDLERS: Record<ContentToolName, (args: Record<string, unknown>) => Promi
 	get_contact_info: () =>
 		json({
 			email: PROFILE.email,
-			github: PROFILE.links.github,
-			linkedin: PROFILE.links.linkedin,
-			x: PROFILE.links.x,
+			...SOCIAL_LINKS,
 			collaboration: COLLABORATION,
 		}),
 

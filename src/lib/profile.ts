@@ -1,3 +1,4 @@
+import { SOCIAL_LINKS } from '@/lib/social';
 import { RESUME, SITE_URL } from '@/src/utils/resume';
 
 export const PROFILE = {
@@ -14,9 +15,7 @@ export const PROFILE = {
 	email: RESUME.email,
 	links: {
 		website: SITE_URL,
-		github: 'https://github.com/Shubhdeep12',
-		linkedin: 'https://www.linkedin.com/in/shubhdeepchhabra/',
-		x: 'https://x.com/okshubhh',
+		...SOCIAL_LINKS,
 		rss: `${SITE_URL}/feed.xml`,
 	},
 };
