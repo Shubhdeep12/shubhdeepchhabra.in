@@ -44,6 +44,7 @@ export interface FrontMatter {
 	keywords?: string[];
 	tldr?: string;
 	faq?: QuestionAnswer[];
+	howToSteps?: string[];
 }
 
 export interface Blog {

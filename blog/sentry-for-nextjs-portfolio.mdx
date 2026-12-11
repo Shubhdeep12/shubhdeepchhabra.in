@@ -6,6 +6,10 @@ publishedAt: '2024-04-07'
 description: 'Discover how Sentry can be your best ally in Next.js development. Learn how to seamlessly integrate Sentry for tracking errors and monitoring performance in your Next.js projects.'
 cover: '/assets/Sentry-for-nextjs-portfolio/cover.png'
 categories: ['Tooling']
+howToSteps:
+  - Run the Sentry setup wizard for Next.js, sign in and select the project that should receive events.
+  - Create the example page offered by the wizard to test the integration.
+  - Configure the client, server and edge SDKs with the project DSN and tracing settings.
 faq:
   - question: "How did Shubhdeep add Sentry to his Next.js portfolio?"
     answer: "He used the Sentry Next.js setup wizard, selected his Sentry project and tested the integration with an example page."
@@ -35,15 +39,15 @@ Start installing with the wizard using the command:
 npx @sentry/wizard@latest -i nextjs
 ```
 
-<Image alt='pic1' src='/assets/Sentry-for-nextjs-portfolio/pic1.png' />
+<Image alt='Terminal running the Sentry setup wizard for a Next.js project' src='/assets/Sentry-for-nextjs-portfolio/pic1.png' />
 
 Ensure you have already created an ID in Sentry. After choosing Sentry SaaS and authenticating, you can select the appropriate project.
 
-<Image alt='pic2' src='/assets/Sentry-for-nextjs-portfolio/pic2.png' />
+<Image alt='Sentry wizard prompts for login and project selection' src='/assets/Sentry-for-nextjs-portfolio/pic2.png' />
 
 Once Sentry is installed, let's create an example page to test it out and complete the installation and setup.
 
-<Image alt='pic3' src='/assets/Sentry-for-nextjs-portfolio/pic3.png' />
+<Image alt='Wizard lists the generated Sentry configuration files and offers to create a test page' src='/assets/Sentry-for-nextjs-portfolio/pic3.png' />
 
 ### Understanding Configuration Files
 

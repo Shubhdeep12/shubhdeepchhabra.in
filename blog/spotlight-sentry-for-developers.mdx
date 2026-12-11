@@ -6,6 +6,10 @@ publishedAt: '2024-05-04'
 description: 'Spotlight, a Sentry dev tool designed with developers in mind. Debug traces and errors tracked by Sentry SDKs directly from your local development environment, enhancing productivity and efficiency.'
 cover: '/assets/Spotlight-sentry-for-developers/cover.png'
 categories: ['Engineering', 'Tooling']
+howToSteps:
+  - Install Spotlight as a development dependency, initialize it after Sentry and enable it in the local SDK configuration.
+  - Add a script to start the Spotlight sidecar alongside the Next.js development server.
+  - Start the app, trigger an error and open the Spotlight overlay to inspect the stack trace and spans.
 faq:
   - question: "What does Sentry Spotlight show during local development?"
     answer: "It lets developers inspect errors and traces from an instrumented application while it runs locally."
@@ -109,7 +113,7 @@ Now we are ready and when we run the app locally, `npm run dev`
 we will get to see a trigger button on the bottom-right of our app. Also, The "More about me" button in my portfolio is broken by change and it not redirecting.
 On Clicking the button, the errors is also tracked by Spotlight
 
-<Image alt='pic2' src='/assets/Spotlight-sentry-for-developers/pic2.png' />
+<Image alt='Local portfolio page with an error indicator and the Spotlight launcher' src='/assets/Spotlight-sentry-for-developers/pic2.png' />
 
 On clicking the Button we will get the view of Spotlight **Overlay** which is the UI for the Spotlight added as the overlay in your app.
 
@@ -117,15 +121,15 @@ Where we will have different tabs to see the data stored by the Sidecar.
 
 In the Errors tab, on clicking a specific error we will get the complete stack trace attached and it covers both client and server-side stack traces when an error is linked between them.
 
-<Image alt='pic3' src='/assets/Spotlight-sentry-for-developers/pic3.png' />
+<Image alt='Spotlight error details with the stack trace for the selected error' src='/assets/Spotlight-sentry-for-developers/pic3.png' />
 
 The traces tab also lists all traces tracked by the Sentry and each trace looks like this and contains complete info about the resources loads on the client side and the APIs and DB queries hit on the server side. Similar to what we see on the Sentry dashboard.
 
-<Image alt='pic4' src='/assets/Spotlight-sentry-for-developers/pic4.png' />
+<Image alt='Spotlight trace timeline showing the spans in a request' src='/assets/Spotlight-sentry-for-developers/pic4.png' />
 
 We can also view the detail of each span in the traces by clicking them
 
-<Image alt='pic5' src='/assets/Spotlight-sentry-for-developers/pic5.png' />
+<Image alt='Span details open beside the trace timeline in Spotlight' src='/assets/Spotlight-sentry-for-developers/pic5.png' />
 
 There are other more information which Spotlight provides which are:
 

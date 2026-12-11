@@ -1,5 +1,5 @@
 import createMDX from '@next/mdx';
-import { withSentryConfig } from '@sentry/nextjs';
+import { withSentryConfig } from '@sentry/nextjs/config';
 import { rehypeAccessibleEmojis } from 'rehype-accessible-emojis';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypePrettyCode from 'rehype-pretty-code';
@@ -168,20 +168,12 @@ const nextConfig = {
 	pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
 };
 
-const config = withSentryConfig(
-	withMDX(nextConfig),
-	{
-		silent: true,
-		org: 'shubhdeep-chhabra',
-		project: 'shubhdeepchhabra',
-	},
-	{
-		widenClientFileUpload: true,
-		transpileClientSDK: true,
-		tunnelRoute: '/monitoring',
-		hideSourceMaps: true,
-		disableLogger: true,
-	}
-);
+const config = withSentryConfig(withMDX(nextConfig), {
+	silent: !process.env.CI,
+	org: 'shubhdeep-chhabra',
+	project: 'shubhdeepchhabra',
+	widenClientFileUpload: true,
+	webpack: { treeshake: { removeDebugLogging: true } },
+});
 
 export default config;

@@ -1,13 +1,13 @@
 import * as Sentry from '@sentry/nextjs';
+import { sentryOptions, tunnelPath } from './sentry.shared.config';
 
 Sentry.init({
-	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN || process.env.SENTRY_DSN, // same reason mentioned in client config.
-
-	tracesSampleRate: 1, // same reason to track every event in server side.
-
-	debug: false, // logs only for development env.
-
-	integrations: [Sentry.prismaIntegration(), Sentry.httpIntegration()],
-
-	spotlight: process.env.NODE_ENV === 'development', // Sentry will send the event evelopes from server side to spotlight.
+	...sentryOptions,
+	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN || process.env.SENTRY_DSN,
+	integrations: [
+		Sentry.prismaIntegration(),
+		Sentry.httpIntegration(),
+		Sentry.serveTunnelIntegration({ path: tunnelPath }),
+	],
+	spotlight: process.env.NODE_ENV === 'development',
 });

@@ -141,6 +141,13 @@ export default async function WritingPage({ params }: WritingProps) {
 			name: PROFILE.name,
 			url: SITE_URL,
 		},
+		mainEntity: frontMatter.howToSteps?.length
+			? {
+					'@type': 'HowTo',
+					name: frontMatter.title,
+					step: frontMatter.howToSteps.map((text, index) => ({ '@type': 'HowToStep', position: index + 1, text })),
+				}
+			: undefined,
 		mainEntityOfPage: {
 			'@type': 'WebPage',
 			'@id': url,

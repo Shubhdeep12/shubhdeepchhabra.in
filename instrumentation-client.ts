@@ -1,9 +1,10 @@
 import * as Sentry from '@sentry/nextjs';
+import { sentryOptions, tunnelPath } from './sentry.shared.config';
 
 Sentry.init({
-	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN || process.env.SENTRY_DSN,
-	tracesSampleRate: 1,
-	debug: false,
-	integrations: [Sentry.browserTracingIntegration()],
-	enableMetrics: true,
+	...sentryOptions,
+	dsn: process.env.NEXT_PUBLIC_SENTRY_DSN,
+	tunnel: { path: tunnelPath },
 });
+
+export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
