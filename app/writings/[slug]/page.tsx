@@ -67,7 +67,7 @@ export async function generateMetadata({ params }: WritingProps): Promise<Metada
 			modifiedTime: blog.frontMatter.updatedAt || blog.frontMatter.publishedAt,
 			authors: [SITE_URL],
 			section: getPrimaryCategory(blog.frontMatter) || 'Technology',
-			tags: blog.frontMatter.categories || [],
+			tags: frontMatter.keywords ?? getCategories(frontMatter),
 			images: [socialImage],
 		},
 		robots: {

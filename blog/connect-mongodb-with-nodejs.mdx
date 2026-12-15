@@ -3,20 +3,23 @@ title: 'Connect Database with Node.js, Part 1: How to connect MongoDB in Node.js
 searchTitle: 'Connect MongoDB to Node.js with Mongoose'
 searchDescription: 'Connect an Express app to MongoDB Atlas, define User and Post schemas with Mongoose, and use the models in your API routes.'
 publishedAt: '2023-07-03'
+description: 'Connect an Express app to MongoDB with Mongoose, model users and posts, and use their document IDs in an API route.'
 updatedAt: '2026-12-07'
-description: 'A short tutorial on how to connect MongoDB using Mongoose in Node.js. Discussing how to connect and how to create schema and use it in API logic.'
 cover: '/assets/Connect-Database-with-nodejs-Part-1-MongoDB-using-Mongoose/cover.png'
 categories: ['Backend']
+keywords: ['Node.js', 'MongoDB Atlas', 'Mongoose', 'Express', 'ObjectId']
 howToSteps:
   - Install Mongoose and Express in the Node.js project.
   - Read the MongoDB connection URI from the environment and connect the app with Mongoose.
   - Define the User and Post schemas and create their Mongoose models.
   - Use the models in Express routes to read and write documents.
 faq:
-  - question: "How does the Node.js example connect to MongoDB?"
-    answer: "It reads the MongoDB connection URI from the environment and passes it to Mongoose when the application starts."
-  - question: "What is the relationship between a Mongoose schema and a model?"
-    answer: "The schema describes document fields. The example creates User and Post models from their schemas to perform database operations."
+  - question: "Where does the MongoDB connection string go in a Node.js app?"
+    answer: "The example reads MONGODB_URL from the server environment and passes it to mongoose.connect when the app starts. Keep the URI and its credentials out of browser code and version control."
+  - question: "What is the difference between a Mongoose schema and a model?"
+    answer: "A schema defines fields, types and validation rules. A model gives you methods for working with documents that follow that schema. Here, the User model looks up the author before the route saves a post."
+  - question: "How does the example link a post to its author?"
+    answer: "The Post schema stores the author’s ObjectId in the user field. The User schema also has an array of post IDs. If you keep both references, the write path has to keep them in sync."
 ---
 
 Hey,

@@ -7,8 +7,8 @@ import { DESK } from '@/src/utils/setup';
 
 export const metadata = pageMetadata(
 	'/setup',
-	'Developer Desk Setup | Shubhdeep Chhabra',
-	'Shubhdeep Chhabra’s desk setup includes a MacBook Air M4, BenQ GW2790Q monitor, AULA F75 keyboard and Magic Mouse.'
+	'Desk - Shubhdeep Chhabra',
+	'The things I use every day at my desk, including my MacBook Air M4, BenQ monitor, AULA F75 keyboard and Magic Mouse.'
 );
 
 export default function SetupPage() {

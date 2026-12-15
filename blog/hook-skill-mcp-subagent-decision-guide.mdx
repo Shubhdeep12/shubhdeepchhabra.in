@@ -2,13 +2,20 @@
 title: 'Hook, Skill, MCP, Subagent or AGENTS.md? A Decision Guide'
 searchDescription: 'Decide where a coding agent workflow belongs by asking who triggers it, what context it needs and whether it must run every time.'
 publishedAt: '2026-10-20'
-description: 'Every coding agent now gives you the same set of building blocks: instruction files, skills, MCP servers, hooks, subagents and plugins. They overlap just enough to be confusing. What each one is for, what it costs, and a simple way to pick.'
+description: 'Should a rule live in AGENTS.md, a skill, a hook or a separate agent? Use the trigger, the context needed and the cost of skipping a step to decide.'
 categories: ['AI', 'Engineering', 'Tooling']
+keywords: ['AGENTS.md', 'agent skills', 'coding agent hooks', 'MCP tools', 'subagents', 'agent plugins']
 faq:
-  - question: "When should a coding workflow use a hook or a skill?"
-    answer: "Use a hook for a command the harness must run at a specific event. Use a skill for a procedure the agent can load when relevant."
-  - question: "When is a subagent a good fit?"
-    answer: "Delegate when a task needs its own context, can run independently, or only needs to return a conclusion to the main agent."
+  - question: "What belongs in AGENTS.md and what belongs in a skill?"
+    answer: "Keep short, stable project facts such as the package manager and test command in AGENTS.md. Put the release procedure in a skill so the agent can load the details when it works on a release."
+  - question: "When should I use a hook instead of a skill?"
+    answer: "Use a hook for a check that must run at a specific event, such as formatting a file after an edit. Use a skill for a procedure that requires judgment, such as deciding which release notes matter."
+  - question: "Do I need an MCP server if the tool already has a CLI?"
+    answer: "If the agent can run the CLI and get the data it needs, that may be enough. Consider MCP when the client lacks shell access or the team needs a shared interface to a service."
+  - question: "When is a subagent worth the extra model calls?"
+    answer: "A subagent helps when a task can run independently and the main agent only needs the result. Finding every date parser in a large repository is a better candidate than reading two lines in an open file."
+  - question: "Can I combine a skill, a hook and a plugin?"
+    answer: "Yes. A skill can explain a team’s dependency review process, a script can perform the check, and a hook can run it at the right event. A plugin can package them for teammates."
 ---
 
 After reading how these tools work, the question I keep coming back to isn’t "how do I write a hook?" or "how do I build an MCP server?".

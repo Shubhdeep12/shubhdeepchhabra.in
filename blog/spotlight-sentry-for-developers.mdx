@@ -3,18 +3,21 @@ title: 'Spotlight: Sentry for developers on localhost'
 searchTitle: 'Debugging Next.js with Sentry Spotlight on Localhost'
 searchDescription: 'Run the Spotlight sidecar alongside Next.js and inspect a local error, its stack trace and individual spans in the Sentry Spotlight overlay.'
 publishedAt: '2024-05-04'
-description: 'Spotlight, a Sentry dev tool designed with developers in mind. Debug traces and errors tracked by Sentry SDKs directly from your local development environment, enhancing productivity and efficiency.'
+description: 'How I ran Sentry Spotlight alongside a Next.js development server to inspect local errors, stack traces and the timing of individual operations.'
 cover: '/assets/Spotlight-sentry-for-developers/cover.png'
 categories: ['Engineering', 'Tooling']
+keywords: ['Sentry Spotlight', 'Next.js', 'local debugging', 'sidecar', 'distributed tracing']
 howToSteps:
   - Install Spotlight as a development dependency, initialize it after Sentry and enable it in the local SDK configuration.
   - Add a script to start the Spotlight sidecar alongside the Next.js development server.
   - Start the app, trigger an error and open the Spotlight overlay to inspect the stack trace and spans.
 faq:
-  - question: "What does Sentry Spotlight show during local development?"
-    answer: "It lets developers inspect errors and traces from an instrumented application while it runs locally."
   - question: "What does the Spotlight sidecar do?"
-    answer: "It receives events from the application SDK so the developer can inspect them in Spotlight."
+    answer: "The sidecar is a local process that receives events from the application’s Sentry SDK. In this setup the Spotlight overlay reads those events so you can inspect them while reproducing a problem."
+  - question: "How do I start Spotlight alongside Next.js?"
+    answer: "The example uses concurrently to run the setup-sidecar script and next dev together. If the overlay is empty, check that both processes started, that the SDK has Spotlight enabled and that the app has sent a test event."
+  - question: "When should I open a stack trace or a performance trace?"
+    answer: "Open the error’s stack trace to find the code that threw. Open the trace timeline to see which operation took time, then select the relevant span for its details."
 ---
 
 Yeah, you read it right. Sentry for localhost!😅

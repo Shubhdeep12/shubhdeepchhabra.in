@@ -1,16 +1,23 @@
 ---
 title: 'What are Design Tokens? How to Create Design tokens in React?'
 searchTitle: 'How to Use Design Tokens in React for Light and Dark Themes'
-searchDescription: 'Build a React profile card with named colors, font weights and type sizes, then switch between light and dark themes from one set of design tokens.'
+searchDescription: 'Move repeated colors, type sizes and font weights into design tokens for a React profile card. Use the same token names in light and dark themes.'
 publishedAt: '2022-11-04'
-description: 'Discussed the crucial part of Frontend development viz. Design Tokens.'
+description: 'A React profile card shows how to replace repeated CSS values with named colors, font sizes and weights for light and dark themes.'
 cover: '/assets/What-are-Design-Tokens-How-to-Create-Design-tokens-in-React/cover.png'
 categories: ['Frontend']
+keywords: ['React', 'design tokens', 'styled-components', 'dark mode', 'theming']
+howToSteps:
+  - 'List the colors, type sizes and weights used by the profile card.'
+  - 'Group the values by role under matching light and dark theme keys.'
+  - 'Read the active theme’s tokens in the card styles.'
 faq:
   - question: "What is a design token in React?"
-    answer: "A token gives a shared design value, such as a color or font size, a name that multiple components can reference."
-  - question: "How does the example organize light and dark themes?"
-    answer: "It groups token values under light and dark keys so components can use the values for the selected theme."
+    answer: "A design token names a design choice that several components share. For example, color.text.primary gives the main text color a name that still makes sense when the theme changes."
+  - question: "How do light and dark themes use the same design tokens?"
+    answer: "Give each theme the same keys and set the values for that theme. A profile card can read color.background.primary in either theme. Switching the active theme changes the value the card receives."
+  - question: "Which styles should I turn into tokens first?"
+    answer: "Start with values you would want to change everywhere at once. In the profile card, that includes body text sizes, button colors and font weights. Two values that happen to match today can have different roles."
 ---
 
 Have you ever heard of **Design tokens**?

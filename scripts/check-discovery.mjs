@@ -17,7 +17,7 @@ async function get(path, accept = '*/*') {
 	return response;
 }
 
-async function callTool(name) {
+async function callTool(name, args = {}) {
 	const version = '2026-07-28';
 	const response = await fetch(new URL('/api/mcp', origin), {
 		method: 'POST',
@@ -35,7 +35,7 @@ async function callTool(name) {
 			method: 'tools/call',
 			params: {
 				name,
-				arguments: {},
+				arguments: args,
 				_meta: {
 					'io.modelcontextprotocol/protocolVersion': version,
 					'io.modelcontextprotocol/clientInfo': { name: 'portfolio-check', version: '1.0' },
@@ -46,8 +46,8 @@ async function callTool(name) {
 	});
 	assert.equal(response.status, 200, name);
 	const message = await response.json();
-	assert.ok(message.result?.structuredContent, name);
-	return message.result.structuredContent;
+	assert.ok(message.result && !message.result.isError, name);
+	return message.result.structuredContent ?? message.result.content[0].text;
 }
 
 const browser = await chromium.launch(
@@ -74,34 +74,68 @@ try {
 		...posts.map((file) => '/writings/' + file.slice(0, -4)),
 	];
 	assert.deepEqual(urls.map((url) => new URL(url).pathname).sort(), expectedPaths.sort());
+	const fullText = await (await get('/llms-full.txt')).text();
+	const pageNames = { '/writings': 'Writings', '/resume': 'Resume', '/setup': 'Desk' };
 	for (const url of urls) {
 		assert.equal(new URL(url).origin, canonical);
 		const path = new URL(url).pathname;
 		const response = await page.goto(origin + path, { waitUntil: 'domcontentloaded' });
 		assert.equal(response.status(), 200, path);
 		assert.equal(await page.locator('link[rel="canonical"]').getAttribute('href'), url, path);
+		if (pageNames[path]) assert.equal(await page.title(), pageNames[path] + ' - Shubhdeep Chhabra');
 		if (!path.startsWith('/writings/')) continue;
 		const file = path.split('/').pop() + '.mdx';
-		const faq = matter(readFileSync(new URL(file, blogDirectory), 'utf8')).data.faq ?? [];
+		const { data } = matter(readFileSync(new URL(file, blogDirectory), 'utf8'));
+		const faq = data.faq ?? [];
+		assert.equal(await page.title(), data.searchTitle ?? data.title, path);
+		assert.equal(
+			await page.locator('meta[name="description"]').getAttribute('content'),
+			data.searchDescription ?? data.description,
+			path
+		);
 		assert.ok(await page.locator('#post-content > p').first().isVisible(), 'Article body hidden on ' + path);
 		const entries = await page.locator('script[type="application/ld+json"]').allTextContents();
 		const article = entries.map(JSON.parse).find((item) => item['@type'] === 'BlogPosting');
 		assert.equal(article?.author?.['@id'], canonical + '/#person', path);
+		assert.deepEqual(article.mainEntity?.step.map((step) => step.text) ?? [], data.howToSteps ?? [], path);
 		assert.deepEqual(
 			article.about?.map((topic) => topic.name) ?? [],
 			faq.map((entry) => entry.question),
 			path
 		);
+		assert.equal(await page.locator('#post-content #frequently-asked-questions').count(), 0, path);
+		if (file === 'not-all-evals-are-equal.mdx') {
+			const headings = await page.locator('#post-content h2').allTextContents();
+			assert.deepEqual(headings.slice(0, 2), ['Intro', 'Your first eval in an afternoon']);
+		}
 		const markdown = await get(path, 'text/markdown');
 		assert.match(markdown.headers.get('content-type'), /text\/markdown/);
 		assert.ok(markdown.headers.get('link')?.includes('<' + url + '>; rel="canonical"'), path);
 		const body = await markdown.text();
-		for (const { question, answer } of faq) assert.ok(body.includes('### ' + question + '\n\n' + answer), question);
+		const slug = file.slice(0, -4);
+		assert.equal(await callTool('get_writing', { slug }), body, path);
+		assert.ok(fullText.includes(body), path);
+		for (const { question, answer } of faq)
+			assert.equal(body.split('### ' + question + '\n\n' + answer).length, 2, question);
 	}
 	console.log(
-		'Passed sitemap, canonicals, server-rendered article metadata and Markdown for ' + posts.length + ' posts.'
+		'Passed sitemap, canonicals, article metadata, Markdown, llms-full.txt and MCP for ' + posts.length + ' posts.'
 	);
 
+	const sample = posts.find((file) => {
+		const { data } = matter(readFileSync(new URL(file, blogDirectory), 'utf8'));
+		return data.faq?.length && data.keywords?.length;
+	});
+	if (sample) {
+		const { data } = matter(readFileSync(new URL(sample, blogDirectory), 'utf8'));
+		for (const query of [data.faq[0].question, data.keywords[0]]) {
+			const results = await callTool('list_writings', { query });
+			assert.ok(
+				results.writings.some(({ slug }) => slug + '.mdx' === sample),
+				query
+			);
+		}
+	}
 	const contact = await callTool('get_contact_info');
 	const profile = await callTool('get_profile');
 	assert.equal(contact.email, 'chhabrashubhdeep@gmail.com');

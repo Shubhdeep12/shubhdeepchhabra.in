@@ -67,8 +67,16 @@ const HANDLERS: Record<ContentToolName, (args: Record<string, unknown>) => Promi
 		const posts = (await getSortedPosts()).filter((blog) => {
 			if (category && !getCategories(blog.frontMatter).some((c) => c.toLowerCase() === category)) return false;
 			if (!query) return true;
-			const { title, description, faq = [] } = blog.frontMatter;
-			const fields = [title, description, blog.mdxSource, ...faq.flatMap(({ question, answer }) => [question, answer])];
+			const { title, description, searchTitle, searchDescription, keywords = [], faq = [] } = blog.frontMatter;
+			const fields = [
+				title,
+				description,
+				searchTitle ?? '',
+				searchDescription ?? '',
+				...keywords,
+				blog.mdxSource,
+				...faq.flatMap(({ question, answer }) => [question, answer]),
+			];
 			return fields.some((field) => String(field).toLowerCase().includes(query));
 		});
 		const writings: WritingSummary[] = posts.map(toWritingSummary);

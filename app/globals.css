@@ -508,9 +508,15 @@
 	color: var(--accent);
 }
 
-.postContent a:hover {
-	opacity: 0.8;
+html:not([data-reading="on"]) .postContent a:not(.anchor) {
 	text-decoration: underline;
+	text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+	text-decoration-thickness: 1px;
+	text-underline-offset: 3px;
+}
+
+html:not([data-reading="on"]) .postContent a:not(.anchor):is(:hover, :focus-visible) {
+	text-decoration-color: currentColor;
 }
 
 .postContent ol,
@@ -1579,6 +1585,10 @@ html[data-reading="on"] .postContent a {
 	text-decoration: underline;
 	text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
 	text-underline-offset: 3px;
+}
+
+html[data-reading="on"] .postContent a:hover {
+	opacity: 0.8;
 }
 
 html[data-reading="on"] .postContent blockquote {

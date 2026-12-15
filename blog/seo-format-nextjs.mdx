@@ -1,16 +1,23 @@
 ---
 title: 'Structuring SEO and Format of a page in Next.js Effectively'
-searchTitle: 'Page Titles, Descriptions and Shared Layouts in the Next.js Pages Router'
+searchTitle: 'Next.js Pages Router SEO: Page Titles and Shared Layouts'
 searchDescription: 'Use next/head and a shared layout in the Next.js Pages Router to give each page its own title and description while reusing navigation and a footer.'
 publishedAt: '2022-09-10'
-description: 'Discussed avery great way of setting up SEO and format for every page in Next.js'
+description: 'Two small React components keep navigation and the footer consistent while giving each page its own title and description in the Next.js Pages Router.'
 cover: '/assets/Structuring-SEO-and-Format-of-a-page-in-Nextjs-Effectively/cover.png'
 categories: ['SEO']
+keywords: ['Next.js Pages Router', 'next/head', 'page titles', 'meta descriptions', 'shared layouts']
+howToSteps:
+  - 'Wrap page content with the shared navigation and footer in Format.'
+  - 'Have SEOSetup pass the page title and description to next/head.'
+  - 'Supply each page’s metadata as props when rendering SEOSetup inside Format.'
 faq:
-  - question: "How does this Pages Router example give each page its own metadata?"
-    answer: "Each page supplies its title and description to a shared SEOSetup component that writes the document head."
-  - question: "How does the example share the navigation and footer?"
-    answer: "The Format component wraps the page content with the common navigation and footer."
+  - question: "How do I set a different title and description for each Next.js page?"
+    answer: "In the Pages Router example, each page passes its own title and description to SEOSetup. That component renders a title element and a description meta tag through next/head."
+  - question: "Why separate SEOSetup from the Format component?"
+    answer: "Format handles the navigation, page content and footer. SEOSetup handles metadata. This lets two pages share the same layout while describing different content in search results."
+  - question: "Does the next/head example apply to the App Router?"
+    answer: "The example uses the Pages Router. In the App Router, export a metadata object for fixed values or use generateMetadata when the values depend on route data."
 ---
 
 Organizing your Next.js application and using components.

@@ -1,14 +1,20 @@
 ---
 title: 'Agent Hooks Are (Almost) the Same Everywhere'
+searchTitle: 'Coding Agent Hooks Across Claude Code, Codex and Cursor'
 searchDescription: 'Compare coding agent hooks in Claude Code, Codex, Cursor, Copilot CLI and Gemini CLI by event name, configuration, input and exit behavior.'
 publishedAt: '2026-09-15'
-description: 'Claude Code, Codex, Cursor, Copilot CLI and Gemini CLI all let you run your own code at points in the agent loop, and they have ended up with almost the same protocol. The shared part, the event names side by side, and how to write a hook that works in more than one tool.'
+description: 'A comparison of hook events, JSON payloads and exit codes across coding agents, with a shell script that checks edits to .env files.'
 categories: ['AI', 'Engineering', 'Tooling']
+keywords: ['coding agent hooks', 'PreToolUse', 'Claude Code', 'Codex', 'Cursor', 'Gemini CLI', 'Copilot CLI']
 faq:
   - question: "What triggers a coding agent hook?"
-    answer: "The agent harness runs a configured command when a matching event occurs, such as a session starting or a tool being called."
-  - question: "What changes when a hook moves between agent harnesses?"
-    answer: "Check the event name, configuration location and JSON fields. The same lifecycle event can have different names across tools."
+    answer: "A matching event in the agent’s lifecycle triggers the hook. For example, a pre-tool hook can inspect a proposed file edit before the agent makes it. A matcher narrows the hook to the tools you care about."
+  - question: "Can I reuse the same hook across coding agents?"
+    answer: "Reuse the decision logic. Check each tool’s event names, configuration, input fields and response format. The example reads the file path from either tool_input.file_path or tool_input.path before applying the same rule."
+  - question: "How can I test a shell hook without starting an agent?"
+    answer: "Pipe a sample event into the script on standard input. Check the exit status and output for an allowed file and a blocked file. Then test the registration in the actual harness."
+  - question: "Why can a file edit still happen when a hook blocks it?"
+    answer: "A matcher for Write and Edit sees only those tool calls. A shell command can change the same file through a different tool. Check which tools can reach the file and enforce sensitive access through permissions as well."
 ---
 
 Claude Code, Codex, Cursor, Copilot CLI, Gemini CLI. Open their hook docs one after another and it starts to feel like reading the same page with the words rearranged.

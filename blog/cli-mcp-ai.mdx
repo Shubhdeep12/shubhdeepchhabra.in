@@ -1,15 +1,20 @@
 ---
 title: 'CLI vs MCP, or CLI + MCP: Competitor or Partner in the Race of AI?'
-searchTitle: 'CLI vs. MCP for AI Agents: When I Use Each'
+searchTitle: 'CLI vs MCP for AI Agents: When to Use Each or Both'
 searchDescription: 'When does a shell command serve an agent better than an MCP tool? I compare piping CLI output, discovering tools and combining the two in one workflow.'
 publishedAt: '2026-03-06'
-description: 'The current discourse and research point one way: CLIs are better than MCP for agents. Here’s how I see CLI vs MCP, when to use each, and why I think 2026 is the year of CLIs and Skills.'
+description: 'A code review can use Git for the diff, Sentry for production traces and GitHub for comments. Here’s how I decide which steps belong in a CLI, an MCP tool or a skill.'
 categories: ['AI', 'Engineering', 'Tooling']
+keywords: ['Model Context Protocol', 'command-line tools', 'AI agents', 'MCP servers', 'agent skills']
 faq:
-  - question: "When would Shubhdeep choose a CLI for an AI agent?"
-    answer: "He favors a CLI for shell-based workflows where the agent can compose commands and process their output."
-  - question: "What does an MCP server expose to an agent?"
-    answer: "An MCP server can expose tools, resources and prompts that compatible clients discover through a shared protocol."
+  - question: "When should an AI agent use a CLI?"
+    answer: "A CLI works well when the agent has a shell and can combine existing commands. For a large Git diff, it can filter by path and send only the relevant lines to the model."
+  - question: "When is an MCP server useful for an AI agent?"
+    answer: "An MCP server can expose tools, resources and prompts to compatible clients. It helps when the agent needs a particular service, such as an issue tracker, and its environment has no shell or suitable CLI."
+  - question: "Can a coding agent use CLI and MCP in the same task?"
+    answer: "Yes. A review agent can read the branch diff with Git, retrieve related error traces through a Sentry MCP server and draft comments for GitHub using the evidence from both."
+  - question: "Where do agent skills fit alongside CLI and MCP?"
+    answer: "A skill describes how your team completes a task. For a pull request, it can specify the title format, labels and review steps. The agent can use a CLI or an MCP tool to carry out those steps."
 ---
 
 The conversation right now, and the research, is pointing somewhere clear: **CLIs are better than MCP for agents.** Not the other way around. And with Skills taking off, 2026 is shaping up as the year of **CLIs and Skills.**

@@ -64,7 +64,7 @@ export const CONTENT_TOOLS = [
 		name: 'list_writings',
 		title: 'List writings',
 		description:
-			'Lists published articles, newest first, with slug, title, description, date, categories and URLs. Optionally filter by category or a search query over titles, descriptions and article text.',
+			'Lists published articles, newest first, with slug, title, description, date, categories and URLs. Filter by category or search titles, descriptions, keywords, article text and FAQs.',
 		inputSchema: {
 			type: 'object',
 			properties: {

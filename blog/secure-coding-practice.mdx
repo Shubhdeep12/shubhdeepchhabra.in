@@ -3,14 +3,17 @@ title: 'Secure Coding Practices. Protecting Your App and Your Users.'
 searchTitle: 'Secure Coding Practices for Web Applications'
 searchDescription: 'Practical examples for web developers covering parameterized queries, output handling, password storage, sessions, file uploads and error logging.'
 publishedAt: '2023-07-30'
-description: 'In this brief article, we will discuss important security measures that can protect web applications from potential threats and ensure the safety of user data. We will also learn how to implement strong security practices to strengthen your application against vulnerabilities and attacks.'
+description: 'Web application security examples covering SQL queries, browser output, password hashing, sessions, file uploads and what to leave out of error messages.'
 cover: '/assets/secure-coding-practices/cover.png'
 categories: ['Engineering']
+keywords: ['web application security', 'parameterized queries', 'password hashing', 'XSS', 'CSRF', 'session management']
 faq:
-  - question: "How can an application keep user input separate from SQL commands?"
-    answer: "Use parameterized queries so the database receives the SQL statement and the values separately."
+  - question: "How do parameterized queries prevent SQL injection?"
+    answer: "Write the SQL statement with placeholders and pass user values separately through the database driver. The database treats each bound value as data, even if it contains characters that have meaning in SQL."
+  - question: "Does bcrypt encrypt passwords?"
+    answer: "No. The example stores a salted password hash. To check a login, use the library’s comparison function with the submitted password and stored hash. The application never needs to recover the original password."
   - question: "What should users see when a server error occurs?"
-    answer: "Return a message that explains the failure at a user-appropriate level and keep internal diagnostic details in server logs."
+    answer: "Show a short explanation and a safe next step. Keep stack traces and database details in restricted server logs. Leave passwords, session tokens and other secrets out of both the response and the logs."
 ---
 
 According to recent studies, over 80% of data breaches can be prevented by implementing improved secure coding practices. As such, it is imperative to incorporate these practices into your organization's software development processes.
@@ -206,7 +209,7 @@ app.post('/register', (req, res) => {
 });
 ```
 
-**Good example** where the password is encrypted and stored in DB.
+**Good example** where the database stores a salted password hash created with bcrypt.
 
 ```javascript
 const bcrypt = require('bcrypt');

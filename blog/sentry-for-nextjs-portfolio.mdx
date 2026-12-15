@@ -3,18 +3,23 @@ title: "Sentry for Next.js: A Developer's Best Friend"
 searchTitle: 'How I Set Up Sentry for My Next.js Portfolio'
 searchDescription: 'Follow the Sentry setup I used for my Next.js portfolio, from the installation wizard and test error to trace sampling and session replay.'
 publishedAt: '2024-04-07'
-description: 'Discover how Sentry can be your best ally in Next.js development. Learn how to seamlessly integrate Sentry for tracking errors and monitoring performance in your Next.js projects.'
+description: 'How I tested error reporting in my Next.js portfolio, configured tracing across three runtimes and set up session replay in the browser.'
 cover: '/assets/Sentry-for-nextjs-portfolio/cover.png'
 categories: ['Tooling']
+keywords: ['Sentry', 'Next.js', 'error monitoring', 'performance tracing', 'Session Replay']
 howToSteps:
   - Run the Sentry setup wizard for Next.js, sign in and select the project that should receive events.
   - Create the example page offered by the wizard to test the integration.
   - Configure the client, server and edge SDKs with the project DSN and tracing settings.
 faq:
-  - question: "How did Shubhdeep add Sentry to his Next.js portfolio?"
-    answer: "He used the Sentry Next.js setup wizard, selected his Sentry project and tested the integration with an example page."
-  - question: "What does tracesSampleRate control in the example?"
-    answer: "It sets the fraction of transactions sampled for performance tracing."
+  - question: "How do I check that Sentry is receiving errors from Next.js?"
+    answer: "Trigger a test error on the wizard’s example page, then open the selected Sentry project and look for that event. Check the browser and API examples separately so you know which runtime sent each error."
+  - question: "Why does the example have client, server and edge configuration files?"
+    answer: "The portfolio runs code in three different environments. Each initializes Sentry with its project settings. Session replay belongs in the browser, while server and edge instrumentation cover work done during requests."
+  - question: "What is the difference between trace sampling and replay sampling?"
+    answer: "tracesSampleRate controls performance tracing. The browser’s replay settings separately control how often to record a session and when to send a replay after an error. Changing one rate does not set the others."
+  - question: "What replay settings did the portfolio use?"
+    answer: "The example sets replaysSessionSampleRate to 0.1 and replaysOnErrorSampleRate to 1. It also masks text and blocks media in replays. Those values describe this portfolio’s setup."
 ---
 
 So, when it comes to Sentry, we know it's used to track errors primarily and to monitor the performance and metrics of our apps on the internet.

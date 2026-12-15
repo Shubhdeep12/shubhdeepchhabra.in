@@ -3,14 +3,19 @@ title: 'Why Did Discord Go From MongoDB To Cassandra Then ScyllaDB? Simplified!'
 searchTitle: 'Why Discord Moved from MongoDB to Cassandra to ScyllaDB'
 searchDescription: 'Follow Discord’s message storage migrations and see how hot partitions, garbage collection and duplicate reads shaped its database design.'
 publishedAt: '2023-03-15'
-description: 'Simplified some blogs published by Discord on their challenges and learning while implementing and chaining the database for their product based on the data.'
+description: 'How Discord stored a growing message history, split busy channels into time buckets and cut duplicate database reads during traffic spikes.'
 cover: '/assets/Why-Did-Discord-Go-From-MongoDB-To-Cassandra-Then-ScyllaDB-Simplified/cover.png'
 categories: ['Tooling']
+keywords: ['Discord', 'MongoDB', 'Cassandra', 'ScyllaDB', 'hot partitions', 'request coalescing']
 faq:
-  - question: "Why did Discord move its message storage away from MongoDB?"
-    answer: "As message volume grew, the data and index outgrew available memory and latency became unpredictable."
-  - question: "What problems led Discord to reconsider Cassandra?"
-    answer: "Traffic concentrated on hot partitions, and JVM garbage collection pauses made latency harder to control."
+  - question: "Why did Discord move messages from MongoDB to Cassandra?"
+    answer: "Discord’s message data and index grew beyond the memory available to its MongoDB deployment. Read latency became unpredictable, and the team needed a way to spread storage across machines."
+  - question: "Why did Discord put a time bucket in its Cassandra partition key?"
+    answer: "A busy channel can accumulate years of messages. Combining the channel ID with a time bucket splits that history across smaller partitions. The message ID orders messages within each partition."
+  - question: "Why did Discord switch from Cassandra to ScyllaDB?"
+    answer: "Discord spent time tuning JVM garbage collection to control latency spikes as its Cassandra cluster grew. ScyllaDB offered a compatible data model without JVM pauses. Heavy traffic to individual partitions still needed a separate fix."
+  - question: "How does request coalescing help a busy Discord channel?"
+    answer: "When many people open the same announcement, Discord’s data service can share one in-flight database read among identical requests. Routing reads for a channel to the same service instance makes that sharing more likely."
 ---
 
 Hey, How are you?

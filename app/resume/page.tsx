@@ -39,8 +39,8 @@ export const revalidate = 86400;
 
 const resumeMetadata = pageMetadata(
 	'/resume',
-	'Product Engineering Resume | Shubhdeep Chhabra',
-	'Shubhdeep Chhabra’s engineering experience with React, TypeScript and enterprise SaaS, including work at ATC and Auzmor and contributions to Resend and Sentry.',
+	'Resume - Shubhdeep Chhabra',
+	'My work at ATC and Auzmor, open source contributions to Resend and Sentry, and experience building products with React and TypeScript.',
 	{ 'application/json': SITE_URL + RESUME_JSON_PATH, 'application/pdf': SITE_URL + RESUME_PDF_PATH }
 );
 

@@ -9,8 +9,8 @@ import { getCategories, getPrimaryCategory } from '../../src/utils/blog-shared';
 
 export const metadata = pageMetadata(
 	'/writings',
-	'Software Engineering Articles | Shubhdeep Chhabra',
-	'Notes from building React and Next.js applications, debugging with Sentry, and working with coding agents, hooks and MCP servers.',
+	'Writings - Shubhdeep Chhabra',
+	'My notes on building web apps and AI agents, from debugging Next.js with Sentry to figuring out which agent evals to trust.',
 	{ 'application/rss+xml': PROFILE.links.rss }
 );
 
