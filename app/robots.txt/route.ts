@@ -2,21 +2,34 @@ import { SITE_URL } from '@/src/utils/resume';
 
 export const dynamic = 'force-static';
 
-const AI_AGENTS = [
-	'GPTBot',
+const SEARCH_AND_RETRIEVAL = [
 	'OAI-SearchBot',
 	'ChatGPT-User',
-	'ClaudeBot',
-	'Claude-User',
 	'Claude-SearchBot',
+	'Claude-User',
+	'Claude-Agent',
 	'PerplexityBot',
 	'Perplexity-User',
-	'Google-Extended',
-	'Applebot-Extended',
-	'CCBot',
+	'Meta-WebIndexer',
+	'Meta-ExternalFetcher',
+	'Amzn-SearchBot',
+	'Amzn-User',
 ];
 
-const DISALLOW = ['Disallow: /monitoring', 'Disallow: /api/views/'];
+// Mirror actual crawler names in the Vercel deny rule. The Extended tokens
+// control downstream use and must never block Googlebot or Applebot requests.
+const OPT_OUT = [
+	'GPTBot',
+	'ClaudeBot',
+	'Meta-ExternalAgent',
+	'Meta-ExternalAds',
+	'Amazonbot',
+	'CCBot',
+	'Google-Extended',
+	'Applebot-Extended',
+];
+
+const PUBLIC_ACCESS = ['Allow: /', 'Disallow: /monitoring', 'Disallow: /api/views/', 'Disallow: /api/traffic/'];
 
 const body = [
 	`# For language models: ${SITE_URL}/llms.txt (full text: ${SITE_URL}/llms-full.txt)`,
@@ -24,12 +37,16 @@ const body = [
 	`# MCP server: ${SITE_URL}/api/mcp`,
 	'',
 	'User-agent: *',
-	'Allow: /',
-	...DISALLOW,
+	...PUBLIC_ACCESS,
 	'',
-	...AI_AGENTS.map((agent) => `User-agent: ${agent}`),
-	'Allow: /',
-	...DISALLOW,
+	...SEARCH_AND_RETRIEVAL.map((agent) => `User-agent: ${agent}`),
+	...PUBLIC_ACCESS,
+	'',
+	...OPT_OUT.map((agent) => `User-agent: ${agent}`),
+	'Disallow: /',
+	'',
+	'User-agent: __usage_ai-training',
+	'Disallow: /',
 	'',
 	`Sitemap: ${SITE_URL}/sitemap.xml`,
 	'',

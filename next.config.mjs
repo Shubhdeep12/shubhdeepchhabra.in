@@ -138,7 +138,7 @@ const nextConfig = {
 		return [
 			{
 				source: '/(.*)',
-				headers: [...securityHeaders, { key: 'Content-Signal', value: 'search=yes, ai-input=yes, ai-train=yes' }],
+				headers: [...securityHeaders, { key: 'Content-Signal', value: 'search=yes, ai-input=yes, ai-train=no' }],
 			},
 			// The Markdown handler supplies its own canonical Link header.
 			...MARKDOWN_PAGES.map(({ page, markdown, extra = '' }) => ({
