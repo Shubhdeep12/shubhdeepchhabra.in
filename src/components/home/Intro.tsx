@@ -8,8 +8,8 @@ const Intro = () => {
 			<div className='hero-lead'>
 				<h1 className='hero-name'>Shubhdeep Chhabra</h1>
 				<p className='hero-tagline'>
-					I build and experiment with web and AI systems, focusing on frontend, LLMs, and developer tools. Currently
-					obsessed with DevTools.
+					I build and experiment with web and AI systems, focusing on frontend, LLMs, and developer&nbsp;tools.{' '}
+					<span className='block'>Currently obsessed with DevTools.</span>
 				</p>
 			</div>
 			<nav className='hero-links' aria-label='Quick links'>

@@ -1,0 +1,213 @@
+.wall {
+	--frame: #8c96a447;
+	--beam: #fffffd;
+	--post: #c9d0d7;
+	--dusk: rgb(255 216 168 / calc(0.34 * var(--warmth)));
+	--moon: rgb(98 126 186 / calc(0.16 * var(--night)));
+	--falloff: ellipse max(660px, 60vw) 90% at 20% 40%;
+	position: fixed;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	background: linear-gradient(122deg, var(--bg) 3%, var(--bg2) 40%, #e2e5e9 84%, #d6d9dc);
+}
+
+.wall[data-ready="false"] {
+	opacity: 0;
+}
+
+:global(.dark) .wall {
+	--frame: #090d16c7;
+	--beam: #394354;
+	--post: #0e121a;
+	--dusk: rgb(224 160 100 / calc(0.16 * var(--warmth)));
+	--moon: rgb(17 34 65 / calc(0.35 * var(--night)));
+	background: linear-gradient(120deg, var(--bg) 25%, #11141b 65%, #1e2633);
+}
+
+.light {
+	position: absolute;
+	inset: -60% -50% -60% 50%;
+	background:
+		linear-gradient(
+			167deg,
+			transparent 45%,
+			var(--frame) 45% 47%,
+			transparent 47% 65%,
+			var(--frame) 65% 67%,
+			transparent 67%
+		),
+		linear-gradient(90deg, var(--beam) 27%, var(--post) 27% 30%, var(--beam) 30%);
+	opacity: calc(1 - 0.22 * var(--night));
+	transform: translate(calc(-1 * var(--shift)), var(--rise)) skewX(var(--tilt));
+	filter: blur(clamp(9px, 1.25vw, 24px));
+}
+
+.wall canvas {
+	position: absolute;
+	width: max(74vw, 95vh);
+	height: auto;
+	max-width: none;
+	top: 0;
+	right: -10%;
+	mix-blend-mode: multiply;
+	transform-origin: right;
+}
+
+.canopy {
+	opacity: 0.13;
+	filter: blur(24px);
+	transform: translate(calc(var(--shift) * -1.4), calc(var(--rise) - 10%)) rotate(calc(var(--tilt) * 0.65));
+}
+
+.branch {
+	opacity: 0.215;
+	filter: blur(clamp(2.4px, 0.32vw, 9px));
+	transform: translate(calc(var(--shift) * -0.6), calc(var(--rise) - 14%)) rotate(calc(var(--tilt) * 0.35));
+}
+
+:global(.dark) .canopy {
+	opacity: 0.48;
+}
+
+:global(.dark) .branch {
+	opacity: 0.68;
+}
+
+.wall::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background:
+		radial-gradient(var(--falloff), var(--bg), color-mix(in srgb, var(--bg) 90%, transparent) 45%, transparent 94%),
+		linear-gradient(145deg, transparent 25%, var(--dusk)), linear-gradient(130deg, transparent 12%, var(--moon));
+}
+
+.dial {
+	margin: auto 0 max(12px, env(safe-area-inset-bottom)) auto;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	color: #373b42;
+	font:
+		12px var(--font-dm-mono),
+		monospace;
+}
+
+:global(.dark) .dial {
+	color: #d0d4dd;
+}
+
+.dial span,
+.dial button {
+	width: 9ch;
+	text-align: left;
+}
+
+.dial button {
+	height: 44px;
+}
+
+.dial button:hover {
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.dial input {
+	width: clamp(108px, 18vw, 235px);
+	height: 44px;
+	appearance: none;
+	color: inherit;
+	background:
+		repeating-linear-gradient(to right, currentColor 0 1px, transparent 1px 12.5%) center / 100% 12px no-repeat,
+		repeating-linear-gradient(
+			to right,
+			color-mix(in srgb, currentColor 55%, transparent) 0 1px,
+			transparent 1px 4.1667%
+		)
+		center / 100% 5px no-repeat;
+	cursor: ew-resize;
+}
+
+.dial input::-webkit-slider-thumb {
+	appearance: none;
+	width: 3px;
+	height: 24px;
+	background: var(--ink);
+}
+
+.dial input::-moz-range-thumb {
+	width: 3px;
+	height: 24px;
+	border: 0;
+	background: var(--ink);
+}
+
+@media (max-width: 900px) {
+	.wall canvas {
+		width: 88vw;
+		right: -16%;
+	}
+}
+
+@media (max-width: 700px) {
+	.wall {
+		--falloff: ellipse 110% 55% at 29% 44%;
+	}
+
+	.wall canvas {
+		top: -21%;
+		right: -31%;
+		width: 125vw;
+	}
+
+	.dial {
+		gap: 10px;
+		font-size: 12px;
+		margin-right: -12px;
+	}
+}
+
+@media (max-width: 365px) {
+	.dial {
+		font-size: 11px;
+		gap: 8px;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.wall {
+		transition: opacity 0.6s ease;
+	}
+
+	.light,
+	.wall canvas {
+		transition: transform 350ms ease-out;
+	}
+
+	.branch {
+		animation: breeze 13s ease-in-out infinite alternate;
+	}
+}
+
+@media print {
+	.wall,
+	.dial {
+		display: none;
+	}
+}
+
+@keyframes breeze {
+	0%,
+	70% {
+		rotate: 0deg;
+	}
+	32% {
+		rotate: 1deg;
+	}
+	55%,
+	100% {
+		rotate: -0.5deg;
+	}
+}

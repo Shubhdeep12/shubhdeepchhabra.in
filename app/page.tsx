@@ -1,6 +1,8 @@
 import { Metadata } from 'next';
+import type { ComponentType } from 'react';
 import { SOCIAL_LINKS } from '@/lib/social';
 import AnimatePage from '@/src/components/AnimatePage';
+import WindowLight from '@/src/components/home/effects/window/WindowLight';
 import Intro from '@/src/components/home/Intro';
 import JsonLd from '@/src/components/JsonLd';
 import { PROFILE } from '@/src/lib/profile';
@@ -46,14 +48,20 @@ const profileStructuredData = {
 	],
 };
 
+const effects = new Map<string, ComponentType>([['window', WindowLight]]);
+const HomeEffect = effects.get(process.env.HOME_EFFECT ?? 'window');
+
 const Home = () => {
 	return (
-		<AnimatePage>
+		<>
 			<JsonLd data={profileStructuredData} />
-			<section className='home-page'>
-				<Intro />
-			</section>
-		</AnimatePage>
+			<AnimatePage>
+				<section className='home-page'>
+					<Intro />
+				</section>
+			</AnimatePage>
+			{HomeEffect && <HomeEffect />}
+		</>
 	);
 };
 

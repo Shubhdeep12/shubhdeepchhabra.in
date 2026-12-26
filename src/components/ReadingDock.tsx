@@ -120,7 +120,7 @@ export default function ReadingDock() {
 				className='reading-dock-btn reading-dock-theme'
 				onClick={toggleTheme}
 				aria-label={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
-				title={isDark ? 'Light' : 'Dark'}
+				title={isDark ? 'Switch to light theme' : 'Switch to dark theme'}
 			>
 				{mounted ? isDark ? <FiSun aria-hidden /> : <FiMoon aria-hidden /> : <span className='reading-dock-icon-ph' />}
 			</button>

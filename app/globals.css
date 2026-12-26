@@ -4,18 +4,18 @@
 
 @layer base {
 	:root {
-		--bg: #fbfaf7;
-		--bg2: #f3f1ec;
-		--ink: #1a1917;
-		--muted: #4f4c46;
-		--faint: #726e66;
-		--accent: #1a1917;
-		--accent-soft: rgba(26, 25, 23, 0.04);
-		--glow-a: rgba(26, 25, 23, 0.45);
-		--glow-b: rgba(26, 25, 23, 0.15);
-		--spot: rgba(26, 25, 23, 0.035);
-		--border: #e4e1da;
-		--border-soft: #eeebe5;
+		--bg: #fff;
+		--bg2: #f5f6f7;
+		--ink: #202122;
+		--muted: #444649;
+		--faint: #606369;
+		--accent: #08090a;
+		--accent-soft: rgba(32, 33, 34, 0.04);
+		--glow-a: rgba(32, 33, 34, 0.45);
+		--glow-b: rgba(32, 33, 34, 0.15);
+		--spot: rgba(32, 33, 34, 0.035);
+		--border: #dfe1e4;
+		--border-soft: #ebecef;
 		color-scheme: light;
 	}
 
@@ -95,6 +95,10 @@
 	padding: clamp(3rem, 12vh, 5.5rem) 0 clamp(3rem, 8vh, 4rem);
 }
 
+.home-page .hero-minimal {
+	padding: clamp(3rem, 16svh, 10rem) 0 clamp(2rem, 6svh, 4rem);
+}
+
 .hero-lead {
 	display: flex;
 	flex-direction: column;
@@ -118,7 +122,11 @@
 	color: var(--muted);
 	margin: 0;
 	line-height: 1.6;
-	/* max-width: 30rem; */
+}
+
+.home-page .hero-tagline {
+	max-width: 46ch;
+	text-wrap: balance;
 }
 
 .hero-links {
@@ -369,6 +377,14 @@
 	width: 100%;
 	margin-left: auto;
 	margin-right: auto;
+}
+
+.home-page {
+	max-width: 900px;
+}
+
+.dark .home-page {
+	--faint: #a6a7b1;
 }
 
 .blog-page-header {
@@ -674,7 +690,9 @@ html:not([data-reading="on"]) .postContent a:not(.anchor):is(:hover, :focus-visi
 	color: var(--muted);
 	font: inherit;
 	cursor: pointer;
-	transition: color 0.15s, border-color 0.15s;
+	transition:
+		color 0.15s,
+		border-color 0.15s;
 }
 
 .post-table-expand:hover,
@@ -1846,6 +1864,29 @@ html[data-reading="on"] .reading-progress {
 	body {
 		padding-bottom: 72px;
 	}
+
+	body:has(.home-page) {
+		padding-bottom: 0;
+	}
+
+	body:has(.home-page) .reading-dock {
+		top: max(16px, env(safe-area-inset-top));
+		bottom: auto;
+		right: 16px;
+		transform: none;
+	}
+
+	.home-page .hero-minimal {
+		padding-top: clamp(3rem, 11svh, 6rem);
+	}
+
+	.home-page .hero-name {
+		font-size: clamp(1.625rem, 8vw, 2rem);
+	}
+
+	.home-page .hero-link {
+		padding-block: 0.45rem;
+	}
 }
 
 @media print {
@@ -1891,11 +1932,11 @@ html[data-vt="theme-light"] {
 }
 
 @media (max-width: 640px) {
-	html[data-vt="theme-dark"] {
+	html[data-vt="theme-dark"]:not(:has(.home-page)) {
 		--vt-origin: 50% 100%;
 	}
 
-	html[data-vt="theme-light"] {
+	html[data-vt="theme-light"]:not(:has(.home-page)) {
 		--vt-origin: 50% 0;
 	}
 }
@@ -1997,7 +2038,7 @@ html[data-vt^="theme"]::view-transition-new(root) {
 /* ── Light mode character + hover states ──────────────────────── */
 
 html:not(.dark):not([data-reading="on"]) ::selection {
-	background: rgba(26, 25, 23, 0.12);
+	background: rgba(32, 33, 34, 0.12);
 }
 
 /* Hero links: the rail segment beside the hovered link lights up */
@@ -2292,14 +2333,13 @@ html:not(.dark):not([data-reading="on"]) ::selection {
 /* ── Resume ───────────────────────────────────────────────────── */
 
 .resume-page {
-	--r-sheet: #ffffff;
-	--r-band: #f6f4ef;
+	--r-sheet: #fff;
+	--r-band: var(--bg2);
 	--r-ink: var(--ink);
 	--r-muted: var(--muted);
 	--r-faint: var(--faint);
 	--r-line: var(--border);
 	--r-underline: color-mix(in srgb, var(--ink) 30%, transparent);
-	--r-shadow: 0 1px 2px rgba(26, 25, 23, 0.06), 0 24px 48px -28px rgba(26, 25, 23, 0.28);
 	max-width: 1120px;
 	margin: 0 auto;
 	color: var(--r-ink);
@@ -2469,11 +2509,34 @@ html:not(.dark):not([data-reading="on"]) ::selection {
 	overflow-x: auto;
 }
 
+@media screen {
+	html:not(.dark):has(.resume-page) {
+		--bg: #f5f6f8;
+	}
+
+	html:not(.dark) .resume-toolbar {
+		--bg: var(--r-sheet);
+	}
+
+	/* The scrolling canvas clips shadows painted on the sheet itself. */
+	html:not(.dark) .resume-canvas {
+		border-radius: 4px;
+		box-shadow:
+			0 0 0 1px rgb(23 31 44 / 8%),
+			0 2px 4px rgb(23 31 44 / 6%),
+			0 12px 32px -8px rgb(23 31 44 / 14%);
+	}
+
+	html:not(.dark) .resume-sheet {
+		border-radius: 0;
+	}
+}
+
 .resume-sheet {
 	zoom: var(--resume-zoom, 1);
 	background: var(--r-sheet);
 	border-radius: 10px;
-	box-shadow: var(--r-shadow);
+	box-shadow: var(--r-shadow, none);
 	overflow: hidden;
 	font-size: 14px;
 	line-height: 1.6;
