@@ -2599,7 +2599,6 @@ html:not(.dark):not([data-reading="on"]) ::selection {
 
 .resume-summary {
 	color: var(--r-muted);
-	max-width: 72ch;
 }
 
 .resume-columns {

@@ -3,8 +3,10 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "next dev -p 8080",
-		"build": "next build",
+		"dev": "pnpm run --parallel \"/^dev:/\"",
+		"dev:site": "next dev -p 8080",
+		"dev:resume": "node scripts/watch-resume.mjs",
+		"build": "next build && node scripts/resume-pdf.mjs --built",
 		"start": "next start",
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
@@ -59,6 +61,7 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.4.9",
+		"@sparticuz/chromium": "141.0.0",
 		"@types/gtag.js": "^0.0.20",
 		"@types/mdx": "^2.0.13",
 		"@types/rss": "^0.0.32",
