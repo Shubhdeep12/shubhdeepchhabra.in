@@ -3,10 +3,8 @@
 	"version": "0.1.0",
 	"private": true,
 	"scripts": {
-		"dev": "pnpm run --parallel \"/^dev:/\"",
-		"dev:site": "next dev -p 8080",
-		"dev:resume": "node scripts/watch-resume.mjs",
-		"build": "next build && node scripts/resume-pdf.mjs --built",
+		"dev": "next dev -p 8080",
+		"build": "next build",
 		"start": "next start",
 		"lint": "biome check .",
 		"lint:fix": "biome check --write .",
@@ -14,7 +12,7 @@
 		"test:discovery": "node scripts/check-discovery.mjs",
 		"test-all": "pnpm run lint && pnpm run check-types",
 		"migrate": "prisma migrate dev --name init",
-		"postinstall": "prisma generate",
+		"postinstall": "prisma generate && node scripts/install-resume-hook.mjs",
 		"generate": "prisma generate",
 		"db:setup": "pnpm run migrate && pnpm run generate",
 		"resume:pdf": "node scripts/resume-pdf.mjs"
@@ -59,10 +57,12 @@
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.12",
-		"@sparticuz/chromium": "158.0.1",
+		"@fontsource-variable/dm-sans": "^6.0.2",
+		"@fontsource/dm-mono": "^6.0.1",
 		"@types/gtag.js": "^0.0.20",
 		"@types/rss": "^0.0.32",
-		"playwright-core": "1.66.1"
+		"playwright-core": "1.66.1",
+		"tsx": "^4.23.18"
 	},
 	"volta": {
 		"node": "22.24.0"

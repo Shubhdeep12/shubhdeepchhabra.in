@@ -57,6 +57,9 @@ try {
 	const page = await browser.newPage({ javaScriptEnabled: false });
 	const robots = await (await get('/robots.txt')).text();
 	assert.ok(robots.includes('User-agent: OAI-SearchBot') && robots.includes('Sitemap: ' + canonical + '/sitemap.xml'));
+	const pdf = await get('/resume/Shubhdeep_Chhabra.pdf');
+	assert.match(pdf.headers.get('content-type') ?? '', /^application\/pdf\b/);
+	assert.equal(Buffer.from(await pdf.arrayBuffer()).toString('ascii', 0, 5), '%PDF-');
 	const xml = await (await get('/sitemap.xml')).text();
 	const urls = await page.evaluate(
 		(xml) =>

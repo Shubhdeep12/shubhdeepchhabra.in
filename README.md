@@ -10,8 +10,8 @@ Keep each variant in its own folder under `src/components/home/effects/` and reg
 
 ## Résumé PDF
 
-Edit `src/utils/resume.ts` for résumé content. While `pnpm dev` is running, saves to the résumé data, page, components, logos, social links or global styles refresh the PDF in `public/resume/`. Commit the updated PDF with your edits.
+`pnpm install` installs a local Git pre-commit hook. Edit `src/utils/resume.ts`, stage your changes and commit normally. The hook prints the staged résumé in a temporary directory and stages the PDF only if it changed. It runs for changes to the résumé data, social links, page, components, logos, global styles, CSS configuration or PDF renderer. Unrelated commits skip printing.
 
-`pnpm build` also prints the freshly built page before deployment. Linux x64 builds use bundled Chromium. Other platforms use installed Chrome, or set `CHROMIUM_PATH` to a Chromium executable.
+The hook preserves unstaged source edits and independent local changes to the PDF. A rendering error stops the commit. If you already use a custom pre-commit hook or `core.hooksPath`, add `node scripts/stage-resume.mjs` to your hook. Installation skips CI and Vercel.
 
-To print manually, run `pnpm resume:pdf` with the dev server running. Set `RESUME_URL` if the page is served somewhere other than `http://localhost:8080/resume`.
+`pnpm dev` and `pnpm build` leave the PDF untouched. Deployments serve the committed `public/resume/Shubhdeep_Chhabra.pdf`. To refresh the working copy manually, run `pnpm resume:pdf`. Printing works offline with the site's PostCSS configuration and locally installed Chrome. Set `CHROMIUM_PATH` to use a specific Chromium executable.
