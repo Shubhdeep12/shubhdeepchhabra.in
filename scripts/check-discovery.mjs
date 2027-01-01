@@ -74,7 +74,16 @@ try {
 		...posts.map((file) => '/writings/' + file.slice(0, -4)),
 	];
 	assert.deepEqual(urls.map((url) => new URL(url).pathname).sort(), expectedPaths.sort());
+	const feed = await (await get('/feed.xml')).text();
+	const feedLinks = await page.evaluate((xml) => {
+		const doc = new DOMParser().parseFromString(xml, 'application/xml');
+		return Array.from(doc.querySelectorAll('rss > channel > item > link'), (link) => link.textContent);
+	}, feed);
+	assert.deepEqual(feedLinks.sort(), urls.filter((url) => url.startsWith(canonical + '/writings/')).sort());
+	const index = await (await get('/llms.txt')).text();
 	const fullText = await (await get('/llms-full.txt')).text();
+	for (const text of [index, fullText]) assert.ok(text.startsWith('# Shubhdeep Chhabra\n'));
+	console.log('Passed RSS links and text file headings.');
 	const pageNames = { '/writings': 'Writings', '/resume': 'Resume', '/setup': 'Desk' };
 	for (const url of urls) {
 		assert.equal(new URL(url).origin, canonical);

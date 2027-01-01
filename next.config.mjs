@@ -1,13 +1,4 @@
-import createMDX from '@next/mdx';
 import { withSentryConfig } from '@sentry/nextjs/config';
-import { rehypeAccessibleEmojis } from 'rehype-accessible-emojis';
-import rehypeAutolinkHeadings from 'rehype-autolink-headings';
-import rehypePrettyCode from 'rehype-pretty-code';
-import rehypeSlug from 'rehype-slug';
-import remarkGfm from 'remark-gfm';
-import remarkUnwrapImages from 'remark-unwrap-images';
-
-/** @type {import('next').NextConfig} */
 
 const ContentSecurityPolicy = `
   default-src 'self' vercel.live;
@@ -46,37 +37,7 @@ const MARKDOWN_PAGES = [
 	},
 ];
 
-const mdxOptions = {
-	remarkPlugins: [remarkGfm, remarkUnwrapImages],
-	rehypePlugins: [
-		rehypeSlug,
-		[
-			rehypePrettyCode,
-			{
-				theme: 'one-dark-pro',
-				onVisitLine(node) {
-					if (node.children.length === 0) {
-						node.children = [{ type: 'text', value: ' ' }];
-					}
-				},
-				onVisitHighlightedLine(node) {
-					node.properties.className.push('line--highlighted');
-				},
-				onVisitHighlightedWord(node) {
-					node.properties.className = ['word--highlighted'];
-				},
-			},
-		],
-		[rehypeAutolinkHeadings, { properties: { className: ['anchor'] } }],
-		rehypeAccessibleEmojis,
-	],
-};
-
-const withMDX = createMDX({
-	extension: /\.mdx?$/,
-	options: mdxOptions,
-});
-
+/** @type {import('next').NextConfig} */
 const nextConfig = {
 	images: {
 		qualities: [75, 85, 95],
@@ -165,10 +126,9 @@ const nextConfig = {
 	outputFileTracingIncludes: {
 		'/api/mcp': ['./blog/**/*'],
 	},
-	pageExtensions: ['js', 'jsx', 'ts', 'tsx', 'md', 'mdx'],
 };
 
-const config = withSentryConfig(withMDX(nextConfig), {
+const config = withSentryConfig(nextConfig, {
 	silent: !process.env.CI,
 	org: 'shubhdeep-chhabra',
 	project: 'shubhdeepchhabra',

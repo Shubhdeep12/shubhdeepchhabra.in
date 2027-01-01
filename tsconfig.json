@@ -15,11 +15,11 @@
 		"incremental": true,
 		"esModuleInterop": true,
 		"module": "esnext",
-		"moduleResolution": "node",
+		"moduleResolution": "bundler",
 		"resolveJsonModule": true,
 		"isolatedModules": true,
-		"jsx": "preserve",
-		"baseUrl": ".",
+		"jsx": "react-jsx",
+		"types": ["node", "gtag.js"],
 		"plugins": [
 			{
 				"name": "next"
@@ -33,6 +33,13 @@
 			"@/lib*": ["./src/lib*"]
 		}
 	},
-	"include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts", "app/global-error.jsx"],
+	"include": [
+		"next-env.d.ts",
+		"**/*.ts",
+		"**/*.tsx",
+		".next/types/**/*.ts",
+		"app/global-error.jsx",
+		".next/dev/types/**/*.ts"
+	],
 	"exclude": ["node_modules"]
 }

@@ -2,12 +2,13 @@ import { rehypeAccessibleEmojis } from 'rehype-accessible-emojis';
 import rehypeAutolinkHeadings from 'rehype-autolink-headings';
 import rehypePrettyCode from 'rehype-pretty-code';
 import rehypeSlug from 'rehype-slug';
+import rehypeUnwrapImages from 'rehype-unwrap-images';
 import remarkGfm from 'remark-gfm';
-import remarkUnwrapImages from 'remark-unwrap-images';
 
 const mdxOptions = {
-	remarkPlugins: [remarkGfm, remarkUnwrapImages],
+	remarkPlugins: [remarkGfm],
 	rehypePlugins: [
+		rehypeUnwrapImages,
 		rehypeSlug,
 		[
 			rehypePrettyCode,

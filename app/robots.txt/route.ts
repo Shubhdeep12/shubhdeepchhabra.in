@@ -1,3 +1,4 @@
+import { robotsArt } from '@/lib/discovery-art';
 import { SITE_URL } from '@/src/utils/resume';
 
 export const dynamic = 'force-static';
@@ -32,6 +33,8 @@ const OPT_OUT = [
 const PUBLIC_ACCESS = ['Allow: /', 'Disallow: /monitoring', 'Disallow: /api/views/', 'Disallow: /api/traffic/'];
 
 const body = [
+	robotsArt,
+	'',
 	`# For language models: ${SITE_URL}/llms.txt (full text: ${SITE_URL}/llms-full.txt)`,
 	`# Every page has a markdown version at <url>.md, or send Accept: text/markdown.`,
 	`# MCP server: ${SITE_URL}/api/mcp`,

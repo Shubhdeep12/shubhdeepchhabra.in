@@ -109,9 +109,7 @@ export const RESUME: Resume = {
 			start: '2026-04',
 			note: "Auzmor's engineering team moved to ATC (same ownership); continuing to build the Auzmor LMS platform.",
 			highlights: [
-				rich(
-					'Led migration from React 16/CRA/CRACO to **React 18 and Rsbuild**, cutting CI build time by **60%**.'
-				),
+				rich('Led migration from React 16/CRA/CRACO to **React 18 and Rsbuild**, cutting CI build time by **60%**.'),
 				rich(
 					'Co-designing a **multi-agent test automation system**: a goal-based explorer agent builds a product map of the web app, test cases are generated from it, and an executor agent runs them (in active development).'
 				),
@@ -132,9 +130,7 @@ export const RESUME: Resume = {
 					'Moved a role-only B2B product to **granular CRUD permissions**: mapped every app feature to permissions and built frontend enforcement, enabling custom roles for **50+ enterprise organizations**.'
 				),
 				rich('Built frontend flows for **SSO/SAML**, **API key management** and user provisioning.'),
-				rich(
-					'Built the **AI-powered content generation** UI turning prompts and documents into learning material.'
-				),
+				rich('Built the **AI-powered content generation** UI turning prompts and documents into learning material.'),
 			],
 		},
 		{
@@ -154,12 +150,8 @@ export const RESUME: Resume = {
 				rich(
 					'Raised the **Lighthouse performance score from 20 to 85** through code splitting and bundle optimization.'
 				),
-				rich(
-					'Implemented **WCAG 2.1 AA** accessibility standards across the platform with design and product teams.'
-				),
-				rich(
-					'Led **engineering design reviews**, mentored developers and set code review standards for the team.'
-				),
+				rich('Implemented **WCAG 2.1 AA** accessibility standards across the platform with design and product teams.'),
+				rich('Led **engineering design reviews**, mentored developers and set code review standards for the team.'),
 			],
 		},
 		{
@@ -173,12 +165,8 @@ export const RESUME: Resume = {
 			start: '2021-12',
 			end: '2022-12',
 			highlights: [
-				rich(
-					'Built a **multi-tenant branding system** for custom themes and white-labeled learning experiences.'
-				),
-				rich(
-					'Built **social learning features** (posts, polls, eSignatures) using React, REST APIs and WebSockets.'
-				),
+				rich('Built a **multi-tenant branding system** for custom themes and white-labeled learning experiences.'),
+				rich('Built **social learning features** (posts, polls, eSignatures) using React, REST APIs and WebSockets.'),
 				rich(
 					'Built **multi-factor authentication** flows using SMS and email verification to strengthen platform security.'
 				),
@@ -195,9 +183,7 @@ export const RESUME: Resume = {
 			start: '2021-01',
 			end: '2021-12',
 			highlights: [
-				rich(
-					'Built and maintained **enterprise web applications** using React, JavaScript, Java, SQL and REST APIs.'
-				),
+				rich('Built and maintained **enterprise web applications** using React, JavaScript, Java, SQL and REST APIs.'),
 			],
 		},
 	],

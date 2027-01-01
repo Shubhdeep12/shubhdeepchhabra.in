@@ -62,7 +62,13 @@ const BlogTable = ({ children, ...props }: ComponentPropsWithoutRef<'table'>) =>
 
 			{expanded &&
 				createPortal(
-					<div className='post-table-modal' role='dialog' aria-modal='true' aria-label='Table' onClick={() => setExpanded(false)}>
+					<div
+						className='post-table-modal'
+						role='dialog'
+						aria-modal='true'
+						aria-label='Table'
+						onClick={() => setExpanded(false)}
+					>
 						<div className='post-table-modal-panel' onClick={(e) => e.stopPropagation()}>
 							<div className='post-table-modal-bar'>
 								<span className='post-table-modal-hint'>Scroll sideways for more →</span>

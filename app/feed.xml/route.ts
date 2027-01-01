@@ -1,4 +1,5 @@
 import RSS from 'rss';
+import { feedArt } from '@/lib/discovery-art';
 import { getAllPosts } from '@/lib/mdx';
 
 export async function GET() {
@@ -33,7 +34,8 @@ export async function GET() {
 		});
 	});
 
-	return new Response(feed.xml({ indent: true }), {
+	const xml = feed.xml({ indent: true }).replace('<rss ', `\n${feedArt}\n<rss `);
+	return new Response(xml, {
 		headers: {
 			'Content-Type': 'application/rss+xml; charset=utf-8',
 			'Cache-Control': 'public, max-age=3600, stale-while-revalidate=86400',

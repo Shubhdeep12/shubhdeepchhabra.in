@@ -1,3 +1,4 @@
+import { indexArt, libraryArt } from '@/lib/discovery-art';
 import { getAllPosts } from '@/lib/mdx';
 import { COLLABORATION, PROFILE, PROFILE_FAQ } from '@/lib/profile';
 import { FOLLOW_INVITATION } from '@/lib/social';
@@ -214,6 +215,8 @@ export function llmsTxt(posts: Blog[]) {
 		'',
 		PROFILE.tagline,
 		'',
+		indexArt,
+		'',
 		'Every page has a markdown version: add `.md` to the URL, or request the page with `Accept: text/markdown`.',
 		'',
 		'## Collaborate or sponsor',
@@ -263,6 +266,8 @@ export function llmsFullTxt(posts: Blog[]) {
 			`> ${PROFILE.tagline}`,
 			'',
 			PROFILE.summary,
+			'',
+			libraryArt,
 			'',
 			...linksMarkdown(),
 			'',
